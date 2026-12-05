@@ -1,0 +1,40 @@
+{
+  "name": "@paisalocal/cli",
+  "version": "0.1.0",
+  "description": "Command line client for the PaisaLocal REST API: price a Dallas-Fort Worth concrete patio, stone retaining wall or outdoor kitchen, and find who builds it.",
+  "bin": {
+    "paisalocal": "bin/paisalocal-cli.js"
+  },
+  "main": "lib/cli.js",
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/cli.test.js"
+  },
+  "keywords": [
+    "paisalocal",
+    "api",
+    "cli",
+    "concrete",
+    "retaining-wall",
+    "outdoor-kitchen",
+    "dallas-fort-worth"
+  ],
+  "homepage": "https://www.paisalocal.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paisalocal-inc/paisalocal-agents.git",
+    "directory": "cli"
+  },
+  "author": "PAIsaLocal Inc.",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

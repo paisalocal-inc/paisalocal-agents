@@ -1,0 +1,59 @@
+{
+  "name": "PaisaLocal",
+  "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits.",
+  "websiteUrl": "https://www.paisalocal.com/connector",
+  "repository": "https://github.com/paisalocal-inc/paisalocal-agents",
+  "servers": [
+    {
+      "name": "com.paisalocal/contractors",
+      "title": "PaisaLocal",
+      "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits.",
+      "version": "0.1.0",
+      "url": "https://api.paisalocal.com/api/mcp",
+      "transport": "streamable-http",
+      "authentication": "none",
+      "card": "https://www.paisalocal.com/.well-known/mcp/server-card.json",
+      "documentation": "https://www.paisalocal.com/connector",
+      "tools": [
+        {
+          "name": "find_contractor",
+          "title": "Find a contractor",
+          "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code (Dallas-Fort Worth only). project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain.",
+          "annotations": {
+            "title": "Find a contractor",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get_estimate",
+          "title": "Get a price",
+          "description": "PaisaLocal's installed price for a job, line by line, from its own Dallas-Fort Worth price list (the same quote paisalocal.com gives). Concrete needs length_ft, width_ft and a finish; a retaining wall needs length_ft, height_ft and a natural stone (e.g. Lueders Buff Chopped, Oklahoma Brown Builders, Granbury Stone). An outdoor kitchen needs length_ft (the total counter run in linear feet: 8-20, an L needs 10+, a U 15+), layout (straight, L or U), a natural stone for the outside of the island, an appliance package and a countertop slab (ask the homeowner; never pick one for them). If the reply asks for a stone, appliance package or countertop choice, ask the homeowner using the choices it lists and call again with their pick. Never call once per option to compare prices. When the reply has stoneOptions, show the homeowner every stone as its name linked to its photoUrl, so they can see each one before choosing. After pricing, link stonePhotoUrl next to the stone name. Returns estimate_id for request_site_visit and seeItInYourYardUrl: a paisalocal.com link where the homeowner uploads a photo of their yard and sees this job drawn onto it, and seeItInYourYardHowTo: the steps on that page. A photo shared in this chat cannot reach these tools, so after giving the price, offer the link with those steps in your own words, and tell the homeowner the photo goes on that page, not into this chat. After an estimate, the next step is the site visit that confirms the price. Book it with request_site_visit (REST: POST /api/v1/site-visit) and the estimate_id.",
+          "annotations": {
+            "title": "Get a price",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "request_site_visit",
+          "title": "Book a site visit",
+          "description": "Book PaisaLocal's site visit for an estimate from get_estimate. Call it first with estimate_id alone to get the open times, then again with one slot_date from that list plus the homeowner's name and email. Phone and the job's street address are optional; without an address PaisaLocal emails the homeowner for it. Only offered times can be booked. No deposit is taken. After an estimate, the next step is the site visit that confirms the price. Book it with request_site_visit (REST: POST /api/v1/site-visit) and the estimate_id.",
+          "annotations": {
+            "title": "Book a site visit",
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": true
+          },
+          "consequential": true,
+          "consequentialNote": "Books a real site visit: the PaisaLocal team gets a calendar invite and a lead notification. Confirm with the homeowner before booking."
+        }
+      ]
+    }
+  ]
+}

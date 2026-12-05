@@ -1,0 +1,20 @@
+---
+name: paisalocal-find-contractor
+description: "Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdoor kitchen, concrete patio or driveway, stone edging) at a ZIP code in Dallas-Fort Worth. Use it before pricing when the location or the project type is in doubt. Returns who builds it there and a link to start an estimate."
+---
+
+# Find a contractor (PaisaLocal)
+
+Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdoor kitchen, concrete patio or driveway, stone edging) at a ZIP code in Dallas-Fort Worth. Use it before pricing when the location or the project type is in doubt. Returns who builds it there and a link to start an estimate.
+
+## What the tool does
+
+Check whether PaisaLocal builds this type of outdoor project at this ZIP code (Dallas-Fort Worth only). project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain.
+
+## How to call it
+
+- MCP: the `find_contractor` tool of PaisaLocal's MCP server at https://api.paisalocal.com/api/mcp (Streamable HTTP, no sign-in). A bare JSON-RPC 2.0 `tools/call` POST works with no initialize first. Connect guide: https://www.paisalocal.com/connector
+- REST: `GET https://api.paisalocal.com/api/v1/contractors` (JSON in and out, no sign-in). Docs: https://www.paisalocal.com/developers
+- The arguments and replies of both are in the OpenAPI spec: https://www.paisalocal.com/openapi.json
+
+Dallas-Fort Worth only. The price is PaisaLocal's quote, confirmed at the site visit.
