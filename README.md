@@ -2,7 +2,7 @@
 
 PaisaLocal builds concrete patios and driveways, natural stone retaining walls and outdoor kitchens in Dallas-Fort Worth. 20 years in DFW masonry and outdoor living.
 
-This repository is what an AI agent or a developer needs to work with PaisaLocal: the MCP server, the REST API spec, the agent skills, the agent plugin manifest and the command line client. Every price comes from PaisaLocal's own price list: the same installed price paisalocal.com gives, line by line, with permits for the ZIP included. A free site visit confirms the final price.
+This repository is what an AI agent or a developer needs to work with PaisaLocal: the MCP server, the REST API spec, the agent skills, the agent plugin manifest and the command line client. Every price comes from PaisaLocal's own price list: the same installed price paisalocal.com gives, line by line, with permits for the ZIP included. A site visit confirms the final price.
 
 > Generated mirror: every file here is regenerated from PaisaLocal's own sources by a sync script, so it matches what www.paisalocal.com serves. Edits made here directly are overwritten.
 
