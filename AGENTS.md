@@ -36,6 +36,6 @@ The API is versioned under /api/v1. Breaking changes ship under a new version. T
 
 ### Errors
 
-Every refusal has the same JSON shape: `error` (the HTTP status text), `code` (a stable machine-readable reason) and `message` (what to do next). When the reply asks a question for the homeowner (a stone, an appliance package, a countertop), it lists the choices: ask the homeowner and call again with their pick. Never call once per option to compare prices.
+Every refusal has the same JSON shape: `error` (the HTTP status text), `code` (a stable machine-readable reason) and `message` (what to do next). An estimate is refused only for a missing size, a missing location (send `zip` or a Dallas-Fort Worth `city`; the ZIP wins if both) or a location outside Dallas-Fort Worth. A stone, layout, appliance package, countertop or finish left out is not an error: it is priced with our pick, listed in `assumptions` (basis "our pick"), with `options` (photo URLs for stones, slabs and finishes). Call once more only if the homeowner picks something else. Never call once per option to compare prices.
 
 More: https://www.paisalocal.com/developers

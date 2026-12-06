@@ -9,7 +9,7 @@ Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdo
 
 ## What the tool does
 
-Check whether PaisaLocal builds this type of outdoor project at this ZIP code (Dallas-Fort Worth only). project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain.
+Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain.
 
 ## How to call it
 

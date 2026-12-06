@@ -18,7 +18,7 @@
         {
           "name": "find_contractor",
           "title": "Find a contractor",
-          "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code (Dallas-Fort Worth only). project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain.",
+          "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain.",
           "annotations": {
             "title": "Find a contractor",
             "readOnlyHint": true,
@@ -30,7 +30,7 @@
         {
           "name": "get_estimate",
           "title": "Get a price",
-          "description": "PaisaLocal's installed price for a job, line by line, from its own Dallas-Fort Worth price list (the same quote paisalocal.com gives). Concrete needs length_ft, width_ft and a finish; a retaining wall needs length_ft, height_ft and a natural stone (e.g. Lueders Buff Chopped, Oklahoma Brown Builders, Granbury Stone). An outdoor kitchen needs length_ft (the total counter run in linear feet: 8-20, an L needs 10+, a U 15+), layout (straight, L or U), a natural stone for the outside of the island, an appliance package and a countertop slab (ask the homeowner; never pick one for them). If the reply asks for a stone, appliance package or countertop choice, ask the homeowner using the choices it lists and call again with their pick. Never call once per option to compare prices. When the reply has stoneOptions, show the homeowner every stone as its name linked to its photoUrl, so they can see each one before choosing. After pricing, link stonePhotoUrl next to the stone name. Returns estimate_id for request_site_visit and seeItInYourYardUrl: a paisalocal.com link where the homeowner uploads a photo of their yard and sees this job drawn onto it, and seeItInYourYardHowTo: the steps on that page. A photo shared in this chat cannot reach these tools, so after giving the price, offer the link with those steps in your own words, and tell the homeowner the photo goes on that page, not into this chat. After an estimate, the next step is the site visit that confirms the price. Book it with request_site_visit (REST: POST /api/v1/site-visit) and the estimate_id.",
+          "description": "Price an outdoor job in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Needs only the size and a zip or city: concrete length_ft and width_ft, a wall length_ft and height_ft, a kitchen length_ft. Stone, layout, appliances, countertop and finish are optional; what is left out is priced with our pick and listed in assumptions, with options to change it. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
           "annotations": {
             "title": "Get a price",
             "readOnlyHint": false,
@@ -42,7 +42,7 @@
         {
           "name": "request_site_visit",
           "title": "Book a site visit",
-          "description": "Book PaisaLocal's site visit for an estimate from get_estimate. Call it first with estimate_id alone to get the open times, then again with one slot_date from that list plus the homeowner's name and email. Phone and the job's street address are optional; without an address PaisaLocal emails the homeowner for it. Only offered times can be booked. No deposit is taken. After an estimate, the next step is the site visit that confirms the price. Book it with request_site_visit (REST: POST /api/v1/site-visit) and the estimate_id.",
+          "description": "Book PaisaLocal's site visit for an estimate from get_estimate. Call it first with estimate_id alone to get the open times, then again with one slot_date from that list plus the homeowner's name and email. Phone and the job's street address are optional; without an address PaisaLocal emails the homeowner for it. Only offered times can be booked. No deposit is taken. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
           "annotations": {
             "title": "Book a site visit",
             "readOnlyHint": false,
@@ -52,6 +52,18 @@
           },
           "consequential": true,
           "consequentialNote": "Books a real site visit: the PaisaLocal team gets a calendar invite and a lead notification. Confirm with the homeowner before booking."
+        },
+        {
+          "name": "search_site",
+          "title": "Search the site",
+          "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return the best matches, each with title, url, description, city, project_type and dateModified. q is the search words. project_type (concrete, retaining-wall, outdoor-kitchen, curb-stone, french-drain) and city (a Dallas-Fort Worth city name) narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.",
+          "annotations": {
+            "title": "Search the site",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
         }
       ]
     }

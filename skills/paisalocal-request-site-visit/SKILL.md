@@ -9,7 +9,7 @@ Book the PaisaLocal site visit that confirms a price from paisalocal-get-estimat
 
 ## What the tool does
 
-Book PaisaLocal's site visit for an estimate from get_estimate. Call it first with estimate_id alone to get the open times, then again with one slot_date from that list plus the homeowner's name and email. Phone and the job's street address are optional; without an address PaisaLocal emails the homeowner for it. Only offered times can be booked. No deposit is taken. After an estimate, the next step is the site visit that confirms the price. Book it with request_site_visit (REST: POST /api/v1/site-visit) and the estimate_id.
+Book PaisaLocal's site visit for an estimate from get_estimate. Call it first with estimate_id alone to get the open times, then again with one slot_date from that list plus the homeowner's name and email. Phone and the job's street address are optional; without an address PaisaLocal emails the homeowner for it. Only offered times can be booked. No deposit is taken. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.
 
 ## How to call it
 
