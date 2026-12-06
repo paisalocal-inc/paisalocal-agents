@@ -289,6 +289,18 @@
                             "description": "Outdoor kitchen only, optional: countertop slab name (left out: our pick)",
                             "type": "string",
                             "maxLength": 80
+                          },
+                          "mortar_color": {
+                            "description": "Retaining wall or outdoor kitchen, optional: mortar color, Light Buff, Dark Buff, Dark Red, Gray, White, Charcoal (left out: Gray, our pick)",
+                            "type": "string",
+                            "enum": [
+                              "Light Buff",
+                              "Dark Buff",
+                              "Dark Red",
+                              "Gray",
+                              "White",
+                              "Charcoal"
+                            ]
                           }
                         },
                         "required": [
@@ -688,6 +700,18 @@
                     "description": "Outdoor kitchen only, optional: countertop slab name (left out: our pick)",
                     "type": "string",
                     "maxLength": 80
+                  },
+                  "mortar_color": {
+                    "description": "Retaining wall or outdoor kitchen, optional: mortar color, Light Buff, Dark Buff, Dark Red, Gray, White, Charcoal (left out: Gray, our pick)",
+                    "type": "string",
+                    "enum": [
+                      "Light Buff",
+                      "Dark Buff",
+                      "Dark Red",
+                      "Gray",
+                      "White",
+                      "Charcoal"
+                    ]
                   },
                   "zip": {
                     "description": "5-digit US ZIP code of the job (send zip or city; the ZIP wins if both)",
