@@ -26,7 +26,7 @@
     "outdoor-kitchen",
     "dallas-fort-worth"
   ],
-  "homepage": "https://www.paisalocal.com/developers",
+  "homepage": "https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=cli-package",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/paisalocal-inc/paisalocal-agents.git",

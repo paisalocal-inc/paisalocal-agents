@@ -13,8 +13,8 @@ Check whether PaisaLocal builds this type of outdoor project at this ZIP code or
 
 ## How to call it
 
-- MCP: the `find_contractor` tool of PaisaLocal's MCP server at https://api.paisalocal.com/api/mcp (Streamable HTTP, no sign-in). A bare JSON-RPC 2.0 `tools/call` POST works with no initialize first. Connect guide: https://www.paisalocal.com/connector
-- REST: `GET https://api.paisalocal.com/api/v1/contractors` (JSON in and out, no sign-in). Docs: https://www.paisalocal.com/developers
+- MCP: the `find_contractor` tool of PaisaLocal's MCP server at https://api.paisalocal.com/api/mcp (Streamable HTTP, no sign-in). A bare JSON-RPC 2.0 `tools/call` POST works with no initialize first. Connect guide: https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-find-contractor
+- REST: `GET https://api.paisalocal.com/api/v1/contractors` (JSON in and out, no sign-in). Docs: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-find-contractor
 - The arguments and replies of both are in the OpenAPI spec: https://www.paisalocal.com/openapi.json
 
 Dallas-Fort Worth only. The price is PaisaLocal's quote, confirmed at the site visit.

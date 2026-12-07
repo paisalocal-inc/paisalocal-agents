@@ -51,10 +51,10 @@ How an AI coding agent should use this repo and the API: [`AGENTS.md`](AGENTS.md
 
 ## Links
 
-- Developers: https://www.paisalocal.com/developers
+- Developers: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=agents-repo-readme
 - OpenAPI: https://www.paisalocal.com/openapi.json
 - llms.txt: https://www.paisalocal.com/llms.txt
-- PaisaLocal in Claude: https://www.paisalocal.com/connector
+- PaisaLocal in Claude: https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=agents-repo-readme
 
 ## License
 

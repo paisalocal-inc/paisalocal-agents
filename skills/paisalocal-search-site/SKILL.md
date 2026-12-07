@@ -13,8 +13,8 @@ Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone p
 
 ## How to call it
 
-- MCP: the `search_site` tool of PaisaLocal's MCP server at https://api.paisalocal.com/api/mcp (Streamable HTTP, no sign-in). A bare JSON-RPC 2.0 `tools/call` POST works with no initialize first. Connect guide: https://www.paisalocal.com/connector
-- REST: `GET https://api.paisalocal.com/api/v1/search` (JSON in and out, no sign-in). Docs: https://www.paisalocal.com/developers
+- MCP: the `search_site` tool of PaisaLocal's MCP server at https://api.paisalocal.com/api/mcp (Streamable HTTP, no sign-in). A bare JSON-RPC 2.0 `tools/call` POST works with no initialize first. Connect guide: https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-search-site
+- REST: `GET https://api.paisalocal.com/api/v1/search` (JSON in and out, no sign-in). Docs: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-search-site
 - The arguments and replies of both are in the OpenAPI spec: https://www.paisalocal.com/openapi.json
 
 Dallas-Fort Worth only. The price is PaisaLocal's quote, confirmed at the site visit.

@@ -6,12 +6,12 @@
     "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits. Each operation is one tool of PaisaLocal's MCP server, called as a JSON-RPC 2.0 tools/call POST to https://api.paisalocal.com/api/mcp (MCP Streamable HTTP, stateless, JSON responses, no sign-in). The #fragment in each path only keeps the operations apart and is never sent. One tool call per request. The same actions are also a REST API under https://api.paisalocal.com/api/v1 (JSON in and out, no sign-in, Dallas-Fort Worth only): errors are { error, code, message }, every reply carries the API-Version header. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After. Sandbox: send X-Sandbox: true to test; nothing is saved, booked or sent. The API is versioned under /api/v1. Breaking changes ship under a new version. The previous version keeps working for at least 90 days after the new one is announced, and during that window replies carry Deprecation and Sunset headers and /developers lists the date.",
     "contact": {
       "name": "PaisaLocal",
-      "url": "https://www.paisalocal.com"
+      "url": "https://www.paisalocal.com/?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json"
     }
   },
   "externalDocs": {
     "description": "Connect PaisaLocal to an AI assistant",
-    "url": "https://www.paisalocal.com/connector"
+    "url": "https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json"
   },
   "servers": [
     {
@@ -30,7 +30,7 @@
       "name": "REST API",
       "description": "The public REST API under https://api.paisalocal.com/api/v1",
       "externalDocs": {
-        "url": "https://www.paisalocal.com/developers"
+        "url": "https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json"
       }
     }
   ],
@@ -146,7 +146,15 @@
           "429": {
             "$ref": "#/components/responses/JsonRpcError"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "contractors:read"
+            ]
+          }
+        ]
       }
     },
     "/api/mcp#get_estimate": {
@@ -338,7 +346,15 @@
           "429": {
             "$ref": "#/components/responses/JsonRpcError"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "estimate:read"
+            ]
+          }
+        ]
       }
     },
     "/api/mcp#request_site_visit": {
@@ -467,7 +483,15 @@
           "429": {
             "$ref": "#/components/responses/JsonRpcError"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "visits:write"
+            ]
+          }
+        ]
       }
     },
     "/api/mcp#search_site": {
@@ -598,7 +622,15 @@
           "429": {
             "$ref": "#/components/responses/JsonRpcError"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "search:read"
+            ]
+          }
+        ]
       }
     },
     "/api/v1/estimate": {
@@ -767,7 +799,15 @@
           "503": {
             "$ref": "#/components/responses/RestError"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "estimate:read"
+            ]
+          }
+        ]
       }
     },
     "/api/v1/contractors": {
@@ -880,7 +920,15 @@
           "429": {
             "$ref": "#/components/responses/RestError"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "contractors:read"
+            ]
+          }
+        ]
       }
     },
     "/api/v1/site-visit": {
@@ -1009,7 +1057,15 @@
           "503": {
             "$ref": "#/components/responses/RestError"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "visits:write"
+            ]
+          }
+        ]
       }
     },
     "/api/v1/search": {
@@ -1121,7 +1177,15 @@
           "503": {
             "$ref": "#/components/responses/RestError"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "search:read"
+            ]
+          }
+        ]
       }
     },
     "/api/v1/health": {
@@ -1157,7 +1221,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     }
   },
@@ -1539,6 +1604,29 @@
                   "$ref": "#/components/schemas/JsonRpcErrorObject"
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Api-Key",
+        "description": "Optional today: no operation requires it, and a call without it is answered the same way."
+      },
+      "oauth2": {
+        "type": "oauth2",
+        "description": "Optional: every operation also answers without a token, the same way. A client credentials token carries the scopes below.",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://api.paisalocal.com/api/oauth/token",
+            "scopes": {
+              "estimate:read": "Price a job (get_estimate, POST /api/v1/estimate)",
+              "contractors:read": "Find the contractor for a Dallas-Fort Worth location (find_contractor, GET /api/v1/contractors)",
+              "visits:write": "Request a site visit for an estimate (request_site_visit, POST /api/v1/site-visit)",
+              "search:read": "Search paisalocal.com pages (search_site, GET /api/v1/search)"
             }
           }
         }

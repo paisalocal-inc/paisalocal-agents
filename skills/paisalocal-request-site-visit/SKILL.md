@@ -13,8 +13,8 @@ Book PaisaLocal's site visit for an estimate from get_estimate. Call it first wi
 
 ## How to call it
 
-- MCP: the `request_site_visit` tool of PaisaLocal's MCP server at https://api.paisalocal.com/api/mcp (Streamable HTTP, no sign-in). A bare JSON-RPC 2.0 `tools/call` POST works with no initialize first. Connect guide: https://www.paisalocal.com/connector
-- REST: `POST https://api.paisalocal.com/api/v1/site-visit` (JSON in and out, no sign-in). Docs: https://www.paisalocal.com/developers
+- MCP: the `request_site_visit` tool of PaisaLocal's MCP server at https://api.paisalocal.com/api/mcp (Streamable HTTP, no sign-in). A bare JSON-RPC 2.0 `tools/call` POST works with no initialize first. Connect guide: https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-request-site-visit
+- REST: `POST https://api.paisalocal.com/api/v1/site-visit` (JSON in and out, no sign-in). Docs: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-request-site-visit
 - The arguments and replies of both are in the OpenAPI spec: https://www.paisalocal.com/openapi.json
 
 Dallas-Fort Worth only. The price is PaisaLocal's quote, confirmed at the site visit.

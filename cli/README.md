@@ -53,7 +53,7 @@ npm test
 
 The tests stub `fetch`, so they make no network calls.
 
-Docs: https://www.paisalocal.com/developers
+Docs: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=cli-readme
 
 Source: https://github.com/paisalocal-inc/paisalocal-agents
 

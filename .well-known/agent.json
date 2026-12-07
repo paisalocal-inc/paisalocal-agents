@@ -13,10 +13,10 @@
   "version": "0.1.0",
   "provider": {
     "organization": "PaisaLocal",
-    "url": "https://www.paisalocal.com"
+    "url": "https://www.paisalocal.com/?utm_source=agent&utm_medium=ai_assistant&utm_content=agent-card"
   },
   "iconUrl": "https://www.paisalocal.com/logo512.png",
-  "documentationUrl": "https://www.paisalocal.com/connector",
+  "documentationUrl": "https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=agent-card",
   "repository": "https://github.com/paisalocal-inc/paisalocal-agents",
   "capabilities": {
     "streaming": false,

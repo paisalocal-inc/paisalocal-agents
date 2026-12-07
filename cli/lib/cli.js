@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * @paisalocal/cli (command: paisalocal): a thin client for the PaisaLocal REST API (https://www.paisalocal.com/developers).
+ * @paisalocal/cli (command: paisalocal): a thin client for the PaisaLocal REST API (https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=cli).
  * No dependencies; Node 18+ (global fetch). Every price comes from the API: this file computes none.
  *
  *   paisalocal estimate --city Keller --sqft 400 --finish broom
@@ -39,7 +39,7 @@ Common options:
   --json               print the API reply as JSON
   --api <url>          API base URL (default ${DEFAULT_API})
 
-Dallas-Fort Worth only. Docs: https://www.paisalocal.com/developers`;
+Dallas-Fort Worth only. Docs: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=cli`;
 
 const FLAGS = new Set(['sandbox', 'json', 'help']);
 

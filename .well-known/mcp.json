@@ -1,7 +1,7 @@
 {
   "name": "PaisaLocal",
   "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits.",
-  "websiteUrl": "https://www.paisalocal.com/connector",
+  "websiteUrl": "https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=mcp.json",
   "repository": "https://github.com/paisalocal-inc/paisalocal-agents",
   "servers": [
     {
@@ -13,7 +13,7 @@
       "transport": "streamable-http",
       "authentication": "none",
       "card": "https://www.paisalocal.com/.well-known/mcp/server-card.json",
-      "documentation": "https://www.paisalocal.com/connector",
+      "documentation": "https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=mcp.json",
       "tools": [
         {
           "name": "find_contractor",
