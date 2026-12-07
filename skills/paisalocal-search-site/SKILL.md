@@ -9,7 +9,7 @@ Search paisalocal.com's public pages: city cost pages for concrete, retaining wa
 
 ## What the tool does
 
-Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return the best matches, each with title, url, description, city, project_type and dateModified. q is the search words. project_type (concrete, retaining-wall, outdoor-kitchen, curb-stone, french-drain) and city (a Dallas-Fort Worth city name) narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.
+Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return ranked matches, each with title, url, description, city, project_type and dateModified. Use when someone needs a PaisaLocal page or guide on a topic. Not for prices or other sites. q is the search words; project_type and city narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.
 
 ## How to call it
 

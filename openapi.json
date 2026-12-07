@@ -44,7 +44,7 @@
       "post": {
         "operationId": "find_contractor",
         "summary": "Find a contractor",
-        "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain.",
+        "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices (get_estimate gives those) or places outside Dallas-Fort Worth. project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain. Read only.",
         "tags": [
           "MCP tools"
         ],
@@ -166,7 +166,7 @@
       "post": {
         "operationId": "get_estimate",
         "summary": "Get a price",
-        "description": "Price an outdoor job in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Needs only the size and a zip or city: concrete length_ft and width_ft, a wall length_ft and height_ft, a kitchen length_ft. Stone, layout, appliances, countertop and finish are optional; what is left out is priced with our pick and listed in assumptions, with options to change it. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
+        "description": "Price a concrete patio or driveway, natural stone retaining wall, or outdoor kitchen in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Use when a homeowner gives a size and a DFW city or ZIP. Not for other states, market-wide prices, or work PaisaLocal doesn't build. Unchosen options are priced with our pick and listed. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
         "tags": [
           "MCP tools"
         ],
@@ -366,7 +366,7 @@
       "post": {
         "operationId": "request_site_visit",
         "summary": "Book a site visit",
-        "description": "Book PaisaLocal's site visit for an estimate from get_estimate. Call it first with estimate_id alone to get the open times, then again with one slot_date from that list plus the homeowner's name and email. Phone and the job's street address are optional; without an address PaisaLocal emails the homeowner for it. Only offered times can be booked. No deposit is taken. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
+        "description": "Book PaisaLocal's site visit for an estimate from get_estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. The homeowner must confirm the time, name and email before the booking call. Needs estimate_id; to book, also slot_date, name, email. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).",
         "tags": [
           "MCP tools"
         ],
@@ -374,9 +374,9 @@
         "x-mcp-annotations": {
           "title": "Book a site visit",
           "readOnlyHint": false,
-          "destructiveHint": false,
+          "destructiveHint": true,
           "idempotentHint": false,
-          "openWorldHint": true
+          "openWorldHint": false
         },
         "requestBody": {
           "required": true,
@@ -503,7 +503,7 @@
       "post": {
         "operationId": "search_site",
         "summary": "Search the site",
-        "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return the best matches, each with title, url, description, city, project_type and dateModified. q is the search words. project_type (concrete, retaining-wall, outdoor-kitchen, curb-stone, french-drain) and city (a Dallas-Fort Worth city name) narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.",
+        "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return ranked matches, each with title, url, description, city, project_type and dateModified. Use when someone needs a PaisaLocal page or guide on a topic. Not for prices or other sites. q is the search words; project_type and city narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.",
         "tags": [
           "MCP tools"
         ],
@@ -637,7 +637,7 @@
       "post": {
         "operationId": "createEstimate",
         "summary": "Get a price",
-        "description": "PaisaLocal's installed price for a job in Dallas-Fort Worth, line by line, from its own price list (the same quote paisalocal.com gives). Needs only the size and a zip or city (the ZIP wins if both): concrete length_ft and width_ft, a retaining wall length_ft and height_ft, an outdoor kitchen length_ft (counter run, 8 to 24). Stone, layout, appliances, countertop and finish are optional: what is left out is priced with our pick, listed in assumptions (basis \"our pick\"), with options (photo URLs for stones, slabs and finishes) to change it in one more call. Refused only for a missing size, a missing location or a location outside Dallas-Fort Worth. Saves the estimate; estimateId books the site visit. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
+        "description": "PaisaLocal's installed price for a job in Dallas-Fort Worth, line by line, from its own price list (the same quote paisalocal.com gives). Use when a homeowner gives a size and a DFW city or ZIP. Not for other states, market-wide prices, or work PaisaLocal doesn't build. Needs only the size and a zip or city (the ZIP wins if both): concrete length_ft and width_ft, a retaining wall length_ft and height_ft, an outdoor kitchen length_ft (counter run, 8 to 24). Stone, layout, appliances, countertop and finish are optional: what is left out is priced with our pick, listed in assumptions (basis \"our pick\"), with options (photo URLs for stones, slabs and finishes) to change it in one more call. Refused only for a missing size, a missing location or a location outside Dallas-Fort Worth. Saves the estimate; estimateId books the site visit. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
         "tags": [
           "REST API"
         ],
@@ -814,7 +814,7 @@
       "get": {
         "operationId": "findContractors",
         "summary": "Find a contractor",
-        "description": "Whether PaisaLocal builds this type of project at this location (Dallas-Fort Worth only). Read only. Paginated with limit and offset: the reply carries total, limit, offset and nextOffset (null on the last page). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
+        "description": "Whether PaisaLocal builds this type of project at this location (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices or places outside Dallas-Fort Worth. Read only. Paginated with limit and offset: the reply carries total, limit, offset and nextOffset (null on the last page). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
         "tags": [
           "REST API"
         ],
@@ -935,7 +935,7 @@
       "post": {
         "operationId": "requestSiteVisit",
         "summary": "Book a site visit",
-        "description": "Book PaisaLocal's site visit for an estimate. Send estimate_id alone to get the open times (reason pick_slot, slots), then again with one slot_date from that list plus the homeowner's name and email. Phone and street address are optional. Only offered times can be booked. No deposit is taken. Send an Idempotency-Key header (any unique string, up to 255 characters, e.g. a UUID) to retry safely: for 24 hours the same key with the same body returns the first answer again (Idempotent-Replayed: true) and books nothing twice; the same key with a different body is a 422 (idempotency_key_reused), and a retry while the first call is still running is a 409. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
+        "description": "Book PaisaLocal's site visit for an estimate. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate or moving a visit already booked. Send estimate_id alone to get the open times (reason pick_slot, slots), then again with one slot_date from that list plus the homeowner's name and email; that call sends a site visit request to PaisaLocal and books the time. The homeowner must confirm the time, name and email before the booking call. Phone and street address are optional. Only offered times can be booked. No deposit is taken. Send an Idempotency-Key header (any unique string, up to 255 characters, e.g. a UUID) to retry safely: for 24 hours the same key with the same body returns the first answer again (Idempotent-Replayed: true) and books nothing twice; the same key with a different body is a 422 (idempotency_key_reused), and a retry while the first call is still running is a 409. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
         "tags": [
           "REST API"
         ],
@@ -1072,7 +1072,7 @@
       "get": {
         "operationId": "searchSite",
         "summary": "Search the site",
-        "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and get ranked matches, best first, each with title, url, description, city, project_type and dateModified. Send q, or filter with project_type and city (case-insensitive), or both; neither is a 400 (needs_query). Read only; the same function answers the MCP tool search_site. Paginated with limit and offset: the reply carries total, limit, offset and nextOffset (null on the last page). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
+        "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and get ranked matches, closest first, each with title, url, description, city, project_type and dateModified. Use when someone needs a PaisaLocal page or guide on a topic. Not for prices or other sites. Send q, or filter with project_type and city (case-insensitive), or both; neither is a 400 (needs_query). Read only; the same function answers the MCP tool search_site. Paginated with limit and offset: the reply carries total, limit, offset and nextOffset (null on the last page). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
         "tags": [
           "REST API"
         ],

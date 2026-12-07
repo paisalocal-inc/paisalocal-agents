@@ -32,7 +32,7 @@
     {
       "id": "find_contractor",
       "name": "Find a contractor",
-      "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain.",
+      "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices (get_estimate gives those) or places outside Dallas-Fort Worth. project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain. Read only.",
       "tags": [
         "mcp",
         "outdoor-living",
@@ -42,7 +42,7 @@
     {
       "id": "get_estimate",
       "name": "Get a price",
-      "description": "Price an outdoor job in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Needs only the size and a zip or city: concrete length_ft and width_ft, a wall length_ft and height_ft, a kitchen length_ft. Stone, layout, appliances, countertop and finish are optional; what is left out is priced with our pick and listed in assumptions, with options to change it. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
+      "description": "Price a concrete patio or driveway, natural stone retaining wall, or outdoor kitchen in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Use when a homeowner gives a size and a DFW city or ZIP. Not for other states, market-wide prices, or work PaisaLocal doesn't build. Unchosen options are priced with our pick and listed. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
       "tags": [
         "mcp",
         "outdoor-living",
@@ -52,7 +52,7 @@
     {
       "id": "request_site_visit",
       "name": "Book a site visit",
-      "description": "Book PaisaLocal's site visit for an estimate from get_estimate. Call it first with estimate_id alone to get the open times, then again with one slot_date from that list plus the homeowner's name and email. Phone and the job's street address are optional; without an address PaisaLocal emails the homeowner for it. Only offered times can be booked. No deposit is taken. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
+      "description": "Book PaisaLocal's site visit for an estimate from get_estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. The homeowner must confirm the time, name and email before the booking call. Needs estimate_id; to book, also slot_date, name, email. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).",
       "tags": [
         "mcp",
         "outdoor-living",
@@ -62,7 +62,7 @@
     {
       "id": "search_site",
       "name": "Search the site",
-      "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return the best matches, each with title, url, description, city, project_type and dateModified. q is the search words. project_type (concrete, retaining-wall, outdoor-kitchen, curb-stone, french-drain) and city (a Dallas-Fort Worth city name) narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.",
+      "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return ranked matches, each with title, url, description, city, project_type and dateModified. Use when someone needs a PaisaLocal page or guide on a topic. Not for prices or other sites. q is the search words; project_type and city narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.",
       "tags": [
         "mcp",
         "outdoor-living",

@@ -9,7 +9,7 @@ Price an outdoor project in Dallas-Fort Worth from PaisaLocal's own price list: 
 
 ## What the tool does
 
-Price an outdoor job in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Needs only the size and a zip or city: concrete length_ft and width_ft, a wall length_ft and height_ft, a kitchen length_ft. Stone, layout, appliances, countertop and finish are optional; what is left out is priced with our pick and listed in assumptions, with options to change it. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.
+Price a concrete patio or driveway, natural stone retaining wall, or outdoor kitchen in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Use when a homeowner gives a size and a DFW city or ZIP. Not for other states, market-wide prices, or work PaisaLocal doesn't build. Unchosen options are priced with our pick and listed. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.
 
 ## How to call it
 
