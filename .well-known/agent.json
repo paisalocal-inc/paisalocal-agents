@@ -1,4 +1,11 @@
 {
+  "supportedInterfaces": [
+    {
+      "url": "https://api.paisalocal.com/api/mcp",
+      "protocolBinding": "https://modelcontextprotocol.io",
+      "protocolVersion": "1.0"
+    }
+  ],
   "protocolVersion": "0.3.0",
   "name": "PaisaLocal",
   "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits. Transport: MCP (Model Context Protocol) over Streamable HTTP at url; each skill is an MCP tool, called as a JSON-RPC 2.0 tools/call request. This is not an A2A endpoint (no message/send). OpenAPI: https://www.paisalocal.com/openapi.json.",
@@ -52,7 +59,7 @@
     {
       "id": "request_site_visit",
       "name": "Book a site visit",
-      "description": "Book PaisaLocal's site visit for an estimate from get_estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. The homeowner must confirm the time, name and email before the booking call. Needs estimate_id; to book, also slot_date, name, email. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).",
+      "description": "Book PaisaLocal's site visit for a get_estimate estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. Needs estimate_id; to book, also slot_date, name and email, which the homeowner must confirm first. Only an offered time can be booked. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).",
       "tags": [
         "mcp",
         "outdoor-living",

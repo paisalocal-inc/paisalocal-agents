@@ -2,16 +2,16 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PaisaLocal",
-    "version": "0.1.0",
-    "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits. Each operation is one tool of PaisaLocal's MCP server, called as a JSON-RPC 2.0 tools/call POST to https://api.paisalocal.com/api/mcp (MCP Streamable HTTP, stateless, JSON responses, no sign-in). The #fragment in each path only keeps the operations apart and is never sent. One tool call per request. The same actions are also a REST API under https://api.paisalocal.com/api/v1 (JSON in and out, no sign-in, Dallas-Fort Worth only): errors are { error, code, message }, every reply carries the API-Version header. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After. Sandbox: send X-Sandbox: true to test; nothing is saved, booked or sent. The API is versioned under /api/v1. Breaking changes ship under a new version. The previous version keeps working for at least 90 days after the new one is announced, and during that window replies carry Deprecation and Sunset headers and /developers lists the date.",
+    "version": "3.1.0",
+    "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits. PaisaLocal's MCP tools are reached through one operation: a JSON-RPC 2.0 tools/call POST to https://api.paisalocal.com/api/mcp (MCP Streamable HTTP, stateless, JSON responses, no sign-in). x-mcp-tools lists the tools and params.name picks one. One tool call per request. The same actions are also a REST API under https://api.paisalocal.com/api/v1 (JSON in and out, no sign-in, Dallas-Fort Worth only): errors are { error, code, message }, every reply carries the API-Version header. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After. Sandbox: send X-Sandbox: true to test; nothing is saved, booked or sent. The API is versioned under /api/v1. Breaking changes ship under a new version. The previous version keeps working for at least 90 days after the new one is announced, and during that window replies carry Deprecation and Sunset headers and /developers lists the date.",
     "contact": {
       "name": "PaisaLocal",
       "url": "https://www.paisalocal.com/?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json"
     }
   },
   "externalDocs": {
-    "description": "Connect PaisaLocal to an AI assistant",
-    "url": "https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json"
+    "description": "PaisaLocal API documentation: the REST API, the MCP server and the CLI",
+    "url": "https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json"
   },
   "servers": [
     {
@@ -35,30 +35,113 @@
     }
   ],
   "paths": {
-    "/api/mcp#find_contractor": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "API health",
+        "description": "Liveness of the API: top-level version (the API version, also sent as the API-Version header) and status.",
+        "tags": [
+          "REST API"
+        ],
+        "responses": {
+          "200": {
+            "description": "The API is up.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "version",
+                    "status"
+                  ],
+                  "properties": {
+                    "version": {
+                      "type": "string",
+                      "example": "v1"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "healthy"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/mcp": {
       "servers": [
         {
           "url": "https://api.paisalocal.com"
         }
       ],
       "post": {
-        "operationId": "find_contractor",
-        "summary": "Find a contractor",
-        "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices (get_estimate gives those) or places outside Dallas-Fort Worth. project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain. Read only.",
+        "operationId": "callMcpTool",
+        "summary": "Call one PaisaLocal MCP tool",
+        "description": "One JSON-RPC 2.0 tools/call request per POST. params.name picks the tool and params.arguments carries that tool's input. x-mcp-tools lists every tool with what it does.",
         "tags": [
           "MCP tools"
         ],
-        "x-mcp-tool": "find_contractor",
-        "x-mcp-annotations": {
-          "title": "Find a contractor",
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
+        "x-mcp-tools": [
+          {
+            "name": "find_contractor",
+            "title": "Find a contractor",
+            "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices (get_estimate gives those) or places outside Dallas-Fort Worth. project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain. Read only.",
+            "annotations": {
+              "title": "Find a contractor",
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            },
+            "oauthScope": "contractors:read"
+          },
+          {
+            "name": "get_estimate",
+            "title": "Get a price",
+            "description": "Price a concrete patio or driveway, natural stone retaining wall, or outdoor kitchen in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Use when a homeowner gives a size and a DFW city or ZIP. Not for other states, market-wide prices, or work PaisaLocal doesn't build. Unchosen options are priced with our pick and listed. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
+            "annotations": {
+              "title": "Get a price",
+              "readOnlyHint": false,
+              "destructiveHint": false,
+              "idempotentHint": false,
+              "openWorldHint": false
+            },
+            "oauthScope": "estimate:read"
+          },
+          {
+            "name": "request_site_visit",
+            "title": "Book a site visit",
+            "description": "Book PaisaLocal's site visit for a get_estimate estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. Needs estimate_id; to book, also slot_date, name and email, which the homeowner must confirm first. Only an offered time can be booked. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).",
+            "annotations": {
+              "title": "Book a site visit",
+              "readOnlyHint": false,
+              "destructiveHint": true,
+              "idempotentHint": false,
+              "openWorldHint": false
+            },
+            "oauthScope": "visits:write"
+          },
+          {
+            "name": "search_site",
+            "title": "Search the site",
+            "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return ranked matches, each with title, url, description, city, project_type and dateModified. Use when someone needs a PaisaLocal page or guide on a topic. Not for prices or other sites. q is the search words; project_type and city narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.",
+            "annotations": {
+              "title": "Search the site",
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "idempotentHint": true,
+              "openWorldHint": false
+            },
+            "oauthScope": "search:read"
+          }
+        ],
         "requestBody": {
           "required": true,
-          "description": "A JSON-RPC 2.0 tools/call request for find_contractor. The fragment in the path is not sent: post it to https://api.paisalocal.com/api/mcp.",
+          "description": "A JSON-RPC 2.0 tools/call request for one tool.",
           "content": {
             "application/json": {
               "schema": {
@@ -84,37 +167,338 @@
                     "const": "tools/call"
                   },
                   "params": {
-                    "type": "object",
-                    "required": [
-                      "name",
-                      "arguments"
-                    ],
-                    "properties": {
-                      "name": {
-                        "const": "find_contractor"
-                      },
-                      "arguments": {
+                    "oneOf": [
+                      {
                         "type": "object",
-                        "properties": {
-                          "zip": {
-                            "description": "5-digit US ZIP code of the job (send zip or city; the ZIP wins if both)",
-                            "type": "string",
-                            "maxLength": 10
-                          },
-                          "city": {
-                            "description": "Dallas-Fort Worth city of the job, e.g. Grapevine (send zip or city)",
-                            "type": "string",
-                            "maxLength": 60
-                          },
-                          "project_type": {
-                            "type": "string",
-                            "maxLength": 40,
-                            "description": "retaining-wall | outdoor-kitchen | concrete | curb-stone | french-drain"
-                          }
-                        },
+                        "title": "find_contractor",
                         "required": [
-                          "project_type"
-                        ]
+                          "name",
+                          "arguments"
+                        ],
+                        "properties": {
+                          "name": {
+                            "const": "find_contractor"
+                          },
+                          "arguments": {
+                            "type": "object",
+                            "properties": {
+                              "zip": {
+                                "description": "5-digit US ZIP code of the job (send zip or city; the ZIP wins if both)",
+                                "type": "string",
+                                "maxLength": 10
+                              },
+                              "city": {
+                                "description": "Dallas-Fort Worth city of the job, e.g. Grapevine (send zip or city)",
+                                "type": "string",
+                                "maxLength": 60
+                              },
+                              "project_type": {
+                                "type": "string",
+                                "maxLength": 40,
+                                "description": "retaining-wall | outdoor-kitchen | concrete | curb-stone | french-drain"
+                              }
+                            },
+                            "required": [
+                              "project_type"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "title": "get_estimate",
+                        "required": [
+                          "name",
+                          "arguments"
+                        ],
+                        "properties": {
+                          "name": {
+                            "const": "get_estimate"
+                          },
+                          "arguments": {
+                            "type": "object",
+                            "properties": {
+                              "zip": {
+                                "description": "5-digit US ZIP code of the job (send zip or city; the ZIP wins if both)",
+                                "type": "string",
+                                "maxLength": 10
+                              },
+                              "city": {
+                                "description": "Dallas-Fort Worth city of the job, e.g. Grapevine (send zip or city)",
+                                "type": "string",
+                                "maxLength": 60
+                              },
+                              "project_type": {
+                                "type": "string",
+                                "maxLength": 40,
+                                "description": "concrete | retaining-wall | outdoor-kitchen (curb-stone, french-drain: priced on paisalocal.com)"
+                              },
+                              "length_ft": {
+                                "type": "number",
+                                "description": "Length in feet (outdoor kitchen: total counter run in linear feet)"
+                              },
+                              "width_ft": {
+                                "description": "Concrete only: width in feet",
+                                "type": "number"
+                              },
+                              "height_ft": {
+                                "description": "Retaining wall only: height in feet",
+                                "type": "number"
+                              },
+                              "finish": {
+                                "description": "Concrete only, optional: broom, salt, exposed or stamped (left out: broom, our pick)",
+                                "type": "string",
+                                "enum": [
+                                  "broom",
+                                  "salt",
+                                  "exposed",
+                                  "stamped"
+                                ]
+                              },
+                              "use": {
+                                "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), trailer (RV/boat) or heavy (equipment)",
+                                "type": "string",
+                                "enum": [
+                                  "patio",
+                                  "driveway",
+                                  "sidewalk",
+                                  "walkway",
+                                  "slab",
+                                  "hot_tub",
+                                  "trailer",
+                                  "heavy"
+                                ]
+                              },
+                              "stone": {
+                                "description": "Retaining wall or outdoor kitchen, optional: natural stone name (left out: our pick)",
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              "layout": {
+                                "description": "Outdoor kitchen only, optional: straight, L or U (left out: straight, our pick)",
+                                "type": "string",
+                                "enum": [
+                                  "straight",
+                                  "L",
+                                  "U"
+                                ]
+                              },
+                              "appliances": {
+                                "description": "Outdoor kitchen only, optional: compact_chef, entertainer, pitmaster or structure_only (no appliances); must fit the run; left out: our pick",
+                                "type": "string",
+                                "enum": [
+                                  "compact_chef",
+                                  "entertainer",
+                                  "pitmaster",
+                                  "structure_only"
+                                ]
+                              },
+                              "countertop": {
+                                "description": "Outdoor kitchen only, optional: countertop slab name (left out: our pick)",
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              "mortar_color": {
+                                "description": "Retaining wall or outdoor kitchen, optional: mortar color, Light Buff, Dark Buff, Dark Red, Gray, White, Charcoal (left out: Gray, our pick)",
+                                "type": "string",
+                                "enum": [
+                                  "Light Buff",
+                                  "Dark Buff",
+                                  "Dark Red",
+                                  "Gray",
+                                  "White",
+                                  "Charcoal"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "project_type",
+                              "length_ft"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "title": "request_site_visit",
+                        "required": [
+                          "name",
+                          "arguments"
+                        ],
+                        "properties": {
+                          "name": {
+                            "const": "request_site_visit"
+                          },
+                          "arguments": {
+                            "type": "object",
+                            "properties": {
+                              "estimate_id": {
+                                "type": "string",
+                                "maxLength": 80,
+                                "description": "estimate_id returned by get_estimate"
+                              },
+                              "slot_date": {
+                                "description": "One slot_date exactly as returned by a previous request_site_visit call",
+                                "type": "string",
+                                "maxLength": 40
+                              },
+                              "name": {
+                                "description": "Homeowner name (needed to book)",
+                                "type": "string",
+                                "maxLength": 120
+                              },
+                              "email": {
+                                "description": "Homeowner email (needed to book)",
+                                "type": "string",
+                                "maxLength": 254
+                              },
+                              "phone": {
+                                "description": "Homeowner phone (optional)",
+                                "type": "string",
+                                "maxLength": 40
+                              },
+                              "address": {
+                                "description": "Street address of the job with the house number (optional; PaisaLocal asks by email if left out)",
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              "ai_assistant": {
+                                "description": "AI assistant the homeowner found PaisaLocal through (optional): chatgpt, claude, gemini, perplexity, copilot or other",
+                                "type": "string",
+                                "enum": [
+                                  "chatgpt",
+                                  "claude",
+                                  "gemini",
+                                  "perplexity",
+                                  "copilot",
+                                  "other"
+                                ]
+                              },
+                              "offer_code": {
+                                "description": "Offer code the homeowner gives (optional), e.g. AI250",
+                                "type": "string",
+                                "maxLength": 20
+                              }
+                            },
+                            "required": [
+                              "estimate_id"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "title": "search_site",
+                        "required": [
+                          "name",
+                          "arguments"
+                        ],
+                        "properties": {
+                          "name": {
+                            "const": "search_site"
+                          },
+                          "arguments": {
+                            "type": "object",
+                            "properties": {
+                              "q": {
+                                "description": "Search words, e.g. retaining wall keller",
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              "project_type": {
+                                "description": "Only pages about this project: concrete, retaining-wall, outdoor-kitchen, curb-stone or french-drain",
+                                "type": "string",
+                                "enum": [
+                                  "concrete",
+                                  "retaining-wall",
+                                  "outdoor-kitchen",
+                                  "curb-stone",
+                                  "french-drain"
+                                ]
+                              },
+                              "city": {
+                                "description": "Only pages for this Dallas-Fort Worth city, e.g. Keller (any case)",
+                                "type": "string",
+                                "maxLength": 60
+                              },
+                              "limit": {
+                                "default": 10,
+                                "description": "Page size, 1 to 50 (default 10)",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 50
+                              },
+                              "offset": {
+                                "default": 0,
+                                "description": "How many matches to skip (default 0); send the reply's nextOffset to get the next page",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 10000
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "find_contractor": {
+                  "summary": "Find a contractor",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "find_contractor",
+                      "arguments": {
+                        "city": "Grapevine",
+                        "project_type": "concrete"
+                      }
+                    }
+                  }
+                },
+                "get_estimate": {
+                  "summary": "Get a price",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_estimate",
+                      "arguments": {
+                        "city": "Grapevine",
+                        "project_type": "outdoor-kitchen",
+                        "length_ft": 12
+                      }
+                    }
+                  }
+                },
+                "request_site_visit": {
+                  "summary": "Book a site visit",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "request_site_visit",
+                      "arguments": {
+                        "estimate_id": "mcp_00000000-0000-4000-8000-000000000000"
+                      }
+                    }
+                  }
+                },
+                "search_site": {
+                  "summary": "Search the site",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "search_site",
+                      "arguments": {
+                        "q": "retaining wall keller"
                       }
                     }
                   }
@@ -153,478 +537,17 @@
             "oauth2": [
               "contractors:read"
             ]
-          }
-        ]
-      }
-    },
-    "/api/mcp#get_estimate": {
-      "servers": [
-        {
-          "url": "https://api.paisalocal.com"
-        }
-      ],
-      "post": {
-        "operationId": "get_estimate",
-        "summary": "Get a price",
-        "description": "Price a concrete patio or driveway, natural stone retaining wall, or outdoor kitchen in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Use when a homeowner gives a size and a DFW city or ZIP. Not for other states, market-wide prices, or work PaisaLocal doesn't build. Unchosen options are priced with our pick and listed. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
-        "tags": [
-          "MCP tools"
-        ],
-        "x-mcp-tool": "get_estimate",
-        "x-mcp-annotations": {
-          "title": "Get a price",
-          "readOnlyHint": false,
-          "destructiveHint": false,
-          "idempotentHint": false,
-          "openWorldHint": false
-        },
-        "requestBody": {
-          "required": true,
-          "description": "A JSON-RPC 2.0 tools/call request for get_estimate. The fragment in the path is not sent: post it to https://api.paisalocal.com/api/mcp.",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "jsonrpc",
-                  "id",
-                  "method",
-                  "params"
-                ],
-                "properties": {
-                  "jsonrpc": {
-                    "const": "2.0"
-                  },
-                  "id": {
-                    "type": [
-                      "string",
-                      "integer"
-                    ],
-                    "description": "Any request id; the reply carries it back"
-                  },
-                  "method": {
-                    "const": "tools/call"
-                  },
-                  "params": {
-                    "type": "object",
-                    "required": [
-                      "name",
-                      "arguments"
-                    ],
-                    "properties": {
-                      "name": {
-                        "const": "get_estimate"
-                      },
-                      "arguments": {
-                        "type": "object",
-                        "properties": {
-                          "zip": {
-                            "description": "5-digit US ZIP code of the job (send zip or city; the ZIP wins if both)",
-                            "type": "string",
-                            "maxLength": 10
-                          },
-                          "city": {
-                            "description": "Dallas-Fort Worth city of the job, e.g. Grapevine (send zip or city)",
-                            "type": "string",
-                            "maxLength": 60
-                          },
-                          "project_type": {
-                            "type": "string",
-                            "maxLength": 40,
-                            "description": "concrete | retaining-wall | outdoor-kitchen (curb-stone, french-drain: priced on paisalocal.com)"
-                          },
-                          "length_ft": {
-                            "type": "number",
-                            "description": "Length in feet (outdoor kitchen: total counter run in linear feet)"
-                          },
-                          "width_ft": {
-                            "description": "Concrete only: width in feet",
-                            "type": "number"
-                          },
-                          "height_ft": {
-                            "description": "Retaining wall only: height in feet",
-                            "type": "number"
-                          },
-                          "finish": {
-                            "description": "Concrete only, optional: broom, salt, exposed or stamped (left out: broom, our pick)",
-                            "type": "string",
-                            "enum": [
-                              "broom",
-                              "salt",
-                              "exposed",
-                              "stamped"
-                            ]
-                          },
-                          "use": {
-                            "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), trailer (RV/boat) or heavy (equipment)",
-                            "type": "string",
-                            "enum": [
-                              "patio",
-                              "driveway",
-                              "sidewalk",
-                              "walkway",
-                              "slab",
-                              "hot_tub",
-                              "trailer",
-                              "heavy"
-                            ]
-                          },
-                          "stone": {
-                            "description": "Retaining wall or outdoor kitchen, optional: natural stone name (left out: our pick)",
-                            "type": "string",
-                            "maxLength": 80
-                          },
-                          "layout": {
-                            "description": "Outdoor kitchen only, optional: straight, L or U (left out: straight, our pick)",
-                            "type": "string",
-                            "enum": [
-                              "straight",
-                              "L",
-                              "U"
-                            ]
-                          },
-                          "appliances": {
-                            "description": "Outdoor kitchen only, optional: compact_chef, entertainer, pitmaster or structure_only (no appliances); must fit the run; left out: our pick",
-                            "type": "string",
-                            "enum": [
-                              "compact_chef",
-                              "entertainer",
-                              "pitmaster",
-                              "structure_only"
-                            ]
-                          },
-                          "countertop": {
-                            "description": "Outdoor kitchen only, optional: countertop slab name (left out: our pick)",
-                            "type": "string",
-                            "maxLength": 80
-                          },
-                          "mortar_color": {
-                            "description": "Retaining wall or outdoor kitchen, optional: mortar color, Light Buff, Dark Buff, Dark Red, Gray, White, Charcoal (left out: Gray, our pick)",
-                            "type": "string",
-                            "enum": [
-                              "Light Buff",
-                              "Dark Buff",
-                              "Dark Red",
-                              "Gray",
-                              "White",
-                              "Charcoal"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "project_type",
-                          "length_ft"
-                        ]
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "JSON-RPC response. result.structuredContent is the tool result as JSON and result.content carries it as text. result.isError is true when the arguments were refused (the message says which one).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/JsonRpcResponse"
-                }
-              }
-            }
           },
-          "400": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "406": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "413": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "429": {
-            "$ref": "#/components/responses/JsonRpcError"
-          }
-        },
-        "security": [
-          {},
           {
             "oauth2": [
               "estimate:read"
             ]
-          }
-        ]
-      }
-    },
-    "/api/mcp#request_site_visit": {
-      "servers": [
-        {
-          "url": "https://api.paisalocal.com"
-        }
-      ],
-      "post": {
-        "operationId": "request_site_visit",
-        "summary": "Book a site visit",
-        "description": "Book PaisaLocal's site visit for an estimate from get_estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. The homeowner must confirm the time, name and email before the booking call. Needs estimate_id; to book, also slot_date, name, email. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).",
-        "tags": [
-          "MCP tools"
-        ],
-        "x-mcp-tool": "request_site_visit",
-        "x-mcp-annotations": {
-          "title": "Book a site visit",
-          "readOnlyHint": false,
-          "destructiveHint": true,
-          "idempotentHint": false,
-          "openWorldHint": false
-        },
-        "requestBody": {
-          "required": true,
-          "description": "A JSON-RPC 2.0 tools/call request for request_site_visit. The fragment in the path is not sent: post it to https://api.paisalocal.com/api/mcp.",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "jsonrpc",
-                  "id",
-                  "method",
-                  "params"
-                ],
-                "properties": {
-                  "jsonrpc": {
-                    "const": "2.0"
-                  },
-                  "id": {
-                    "type": [
-                      "string",
-                      "integer"
-                    ],
-                    "description": "Any request id; the reply carries it back"
-                  },
-                  "method": {
-                    "const": "tools/call"
-                  },
-                  "params": {
-                    "type": "object",
-                    "required": [
-                      "name",
-                      "arguments"
-                    ],
-                    "properties": {
-                      "name": {
-                        "const": "request_site_visit"
-                      },
-                      "arguments": {
-                        "type": "object",
-                        "properties": {
-                          "estimate_id": {
-                            "type": "string",
-                            "maxLength": 80,
-                            "description": "estimate_id returned by get_estimate"
-                          },
-                          "slot_date": {
-                            "description": "One slot_date exactly as returned by a previous request_site_visit call",
-                            "type": "string",
-                            "maxLength": 40
-                          },
-                          "name": {
-                            "description": "Homeowner name (needed to book)",
-                            "type": "string",
-                            "maxLength": 120
-                          },
-                          "email": {
-                            "description": "Homeowner email (needed to book)",
-                            "type": "string",
-                            "maxLength": 254
-                          },
-                          "phone": {
-                            "description": "Homeowner phone (optional)",
-                            "type": "string",
-                            "maxLength": 40
-                          },
-                          "address": {
-                            "description": "Street address of the job with the house number (optional; PaisaLocal asks by email if left out)",
-                            "type": "string",
-                            "maxLength": 200
-                          }
-                        },
-                        "required": [
-                          "estimate_id"
-                        ]
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "JSON-RPC response. result.structuredContent is the tool result as JSON and result.content carries it as text. result.isError is true when the arguments were refused (the message says which one).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/JsonRpcResponse"
-                }
-              }
-            }
           },
-          "400": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "406": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "413": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "429": {
-            "$ref": "#/components/responses/JsonRpcError"
-          }
-        },
-        "security": [
-          {},
           {
             "oauth2": [
               "visits:write"
             ]
-          }
-        ]
-      }
-    },
-    "/api/mcp#search_site": {
-      "servers": [
-        {
-          "url": "https://api.paisalocal.com"
-        }
-      ],
-      "post": {
-        "operationId": "search_site",
-        "summary": "Search the site",
-        "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return ranked matches, each with title, url, description, city, project_type and dateModified. Use when someone needs a PaisaLocal page or guide on a topic. Not for prices or other sites. q is the search words; project_type and city narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.",
-        "tags": [
-          "MCP tools"
-        ],
-        "x-mcp-tool": "search_site",
-        "x-mcp-annotations": {
-          "title": "Search the site",
-          "readOnlyHint": true,
-          "destructiveHint": false,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "requestBody": {
-          "required": true,
-          "description": "A JSON-RPC 2.0 tools/call request for search_site. The fragment in the path is not sent: post it to https://api.paisalocal.com/api/mcp.",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "jsonrpc",
-                  "id",
-                  "method",
-                  "params"
-                ],
-                "properties": {
-                  "jsonrpc": {
-                    "const": "2.0"
-                  },
-                  "id": {
-                    "type": [
-                      "string",
-                      "integer"
-                    ],
-                    "description": "Any request id; the reply carries it back"
-                  },
-                  "method": {
-                    "const": "tools/call"
-                  },
-                  "params": {
-                    "type": "object",
-                    "required": [
-                      "name",
-                      "arguments"
-                    ],
-                    "properties": {
-                      "name": {
-                        "const": "search_site"
-                      },
-                      "arguments": {
-                        "type": "object",
-                        "properties": {
-                          "q": {
-                            "description": "Search words, e.g. retaining wall keller",
-                            "type": "string",
-                            "maxLength": 200
-                          },
-                          "project_type": {
-                            "description": "Only pages about this project: concrete, retaining-wall, outdoor-kitchen, curb-stone or french-drain",
-                            "type": "string",
-                            "enum": [
-                              "concrete",
-                              "retaining-wall",
-                              "outdoor-kitchen",
-                              "curb-stone",
-                              "french-drain"
-                            ]
-                          },
-                          "city": {
-                            "description": "Only pages for this Dallas-Fort Worth city, e.g. Keller (any case)",
-                            "type": "string",
-                            "maxLength": 60
-                          },
-                          "limit": {
-                            "default": 10,
-                            "description": "Page size, 1 to 50 (default 10)",
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 50
-                          },
-                          "offset": {
-                            "default": 0,
-                            "description": "How many matches to skip (default 0); send the reply's nextOffset to get the next page",
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 10000
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "JSON-RPC response. result.structuredContent is the tool result as JSON and result.content carries it as text. result.isError is true when the arguments were refused (the message says which one).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/JsonRpcResponse"
-                }
-              }
-            }
           },
-          "400": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "406": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "413": {
-            "$ref": "#/components/responses/JsonRpcError"
-          },
-          "429": {
-            "$ref": "#/components/responses/JsonRpcError"
-          }
-        },
-        "security": [
-          {},
           {
             "oauth2": [
               "search:read"
@@ -814,7 +737,7 @@
       "get": {
         "operationId": "findContractors",
         "summary": "Find a contractor",
-        "description": "Whether PaisaLocal builds this type of project at this location (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices or places outside Dallas-Fort Worth. Read only. Paginated with limit and offset: the reply carries total, limit, offset and nextOffset (null on the last page). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
+        "description": "Whether PaisaLocal builds this type of project at this location (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices or places outside Dallas-Fort Worth. Read only. Paginated with limit and offset: the reply carries limit, offset, hasMore and nextOffset (null on the last page). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
         "tags": [
           "REST API"
         ],
@@ -1002,6 +925,23 @@
                     "description": "Street address of the job with the house number (optional; PaisaLocal asks by email if left out)",
                     "type": "string",
                     "maxLength": 200
+                  },
+                  "ai_assistant": {
+                    "description": "AI assistant the homeowner found PaisaLocal through (optional): chatgpt, claude, gemini, perplexity, copilot or other",
+                    "type": "string",
+                    "enum": [
+                      "chatgpt",
+                      "claude",
+                      "gemini",
+                      "perplexity",
+                      "copilot",
+                      "other"
+                    ]
+                  },
+                  "offer_code": {
+                    "description": "Offer code the homeowner gives (optional), e.g. AI250",
+                    "type": "string",
+                    "maxLength": 20
                   }
                 },
                 "required": [
@@ -1187,43 +1127,6 @@
           }
         ]
       }
-    },
-    "/api/v1/health": {
-      "get": {
-        "operationId": "getHealth",
-        "summary": "API health",
-        "description": "Liveness of the API: top-level version (the API version, also sent as the API-Version header) and status.",
-        "tags": [
-          "REST API"
-        ],
-        "responses": {
-          "200": {
-            "description": "The API is up.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "version",
-                    "status"
-                  ],
-                  "properties": {
-                    "version": {
-                      "type": "string",
-                      "example": "v1"
-                    },
-                    "status": {
-                      "type": "string",
-                      "example": "healthy"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": []
-      }
     }
   },
   "components": {
@@ -1390,9 +1293,9 @@
         "type": "object",
         "required": [
           "contractors",
-          "total",
           "limit",
           "offset",
+          "hasMore",
           "nextOffset",
           "location"
         ],
@@ -1421,12 +1324,6 @@
               }
             }
           },
-          "total": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "How many contractors match, across all pages",
-            "example": 1
-          },
           "limit": {
             "type": "integer",
             "minimum": 1,
@@ -1438,6 +1335,11 @@
             "minimum": 0,
             "description": "How many were skipped before this page",
             "example": 0
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "true when another page follows this one",
+            "example": false
           },
           "nextOffset": {
             "type": [

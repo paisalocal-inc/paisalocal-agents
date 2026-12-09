@@ -6,13 +6,14 @@ This repository is what an AI agent or a developer needs to work with PaisaLocal
 
 > Generated mirror: every file here is regenerated from PaisaLocal's own sources by a sync script, so it matches what www.paisalocal.com serves. Edits made here directly are overwritten.
 
-## The three tools
+## The tools
 
 | Tool | REST | What it does |
 |---|---|---|
 | `find_contractor` | `GET /api/v1/contractors` | Whether PaisaLocal builds this type of project at this city or ZIP (Dallas-Fort Worth only) |
 | `get_estimate` | `POST /api/v1/estimate` | PaisaLocal's installed price for the job, line by line, plus a link where the homeowner sees the job drawn onto a photo of their own yard |
-| `request_site_visit` | `POST /api/v1/site-visit` | The open times for the site visit that confirms the price, then the booking |
+| `request_site_visit` | `POST /api/v1/site-visit` | The open times for the site visit that confirms the price, then the booking. Only an offered time can be booked |
+| `search_site` | `GET /api/v1/search` | paisalocal.com's public pages that answer a question: city cost pages, stone pages, guides, blog posts and the developer docs, closest match first |
 
 Locations outside Dallas-Fort Worth get a 422 with code `out_of_area` and no price.
 

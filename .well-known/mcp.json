@@ -1,5 +1,5 @@
 {
-  "name": "PaisaLocal",
+  "name": "paisalocal-contractors",
   "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits.",
   "websiteUrl": "https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=mcp.json",
   "repository": "https://github.com/paisalocal-inc/paisalocal-agents",
@@ -42,7 +42,7 @@
         {
           "name": "request_site_visit",
           "title": "Book a site visit",
-          "description": "Book PaisaLocal's site visit for an estimate from get_estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. The homeowner must confirm the time, name and email before the booking call. Needs estimate_id; to book, also slot_date, name, email. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).",
+          "description": "Book PaisaLocal's site visit for a get_estimate estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. Needs estimate_id; to book, also slot_date, name and email, which the homeowner must confirm first. Only an offered time can be booked. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).",
           "annotations": {
             "title": "Book a site visit",
             "readOnlyHint": false,

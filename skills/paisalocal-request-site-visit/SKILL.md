@@ -9,7 +9,7 @@ Book the PaisaLocal site visit that confirms a price from paisalocal-get-estimat
 
 ## What the tool does
 
-Book PaisaLocal's site visit for an estimate from get_estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. The homeowner must confirm the time, name and email before the booking call. Needs estimate_id; to book, also slot_date, name, email. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).
+Book PaisaLocal's site visit for a get_estimate estimate; it sends a site visit request to PaisaLocal. Use when the homeowner wants the visit that confirms the price. Not for another company's estimate. Needs estimate_id; to book, also slot_date, name and email, which the homeowner must confirm first. Only an offered time can be booked. estimate_id alone returns reason pick_slot and slots (slot_date, label). A booking returns reason booked and siteVisit (slot_date, label, durationMinutes).
 
 ## How to call it
 
