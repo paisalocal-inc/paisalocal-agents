@@ -375,7 +375,7 @@
                                 ]
                               },
                               "offer_code": {
-                                "description": "Offer code the homeowner gives (optional), e.g. AI250",
+                                "description": "Offer code, if the homeowner has one",
                                 "type": "string",
                                 "maxLength": 20
                               }
@@ -939,7 +939,7 @@
                     ]
                   },
                   "offer_code": {
-                    "description": "Offer code the homeowner gives (optional), e.g. AI250",
+                    "description": "Offer code, if the homeowner has one",
                     "type": "string",
                     "maxLength": 20
                   }

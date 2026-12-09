@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "paisalocal",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Price a Dallas-Fort Worth concrete patio or driveway, natural stone retaining wall or outdoor kitchen from PaisaLocal's own price list, find who builds it, and book the site visit. MCP server in mcp.json, skills in skills/.",
   "author": {
     "name": "PAIsaLocal Inc.",

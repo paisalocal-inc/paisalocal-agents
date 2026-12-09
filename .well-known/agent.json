@@ -17,7 +17,7 @@
       "transport": "MCP"
     }
   ],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "provider": {
     "organization": "PaisaLocal",
     "url": "https://www.paisalocal.com/?utm_source=agent&utm_medium=ai_assistant&utm_content=agent-card"

@@ -46,7 +46,7 @@ Node 18 or newer, no dependencies. `--sandbox` sends `X-Sandbox: true`, `--json`
 ## Agent plugin and skills
 
 - [`plugin.json`](plugin.json): the [Agent Plugins](https://agent-plugins.org/specification) manifest, name `paisalocal`
-- [`skills/`](skills/): one `SKILL.md` per tool, byte for byte the files listed at https://www.paisalocal.com/.well-known/agent-skills/index.json
+- [`skills/`](skills/): [`skills/paisalocal/SKILL.md`](skills/paisalocal/SKILL.md), the whole flow (price, then book, and how to test) in one skill, plus one `SKILL.md` per tool, byte for byte the files listed at https://www.paisalocal.com/.well-known/agent-skills/index.json
 
 How an AI coding agent should use this repo and the API: [`AGENTS.md`](AGENTS.md).
 
