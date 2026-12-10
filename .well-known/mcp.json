@@ -30,7 +30,7 @@
         {
           "name": "get_estimate",
           "title": "Get a price",
-          "description": "Price a concrete patio or driveway, natural stone retaining wall, or outdoor kitchen in Dallas-Fort Worth, line by line, from PaisaLocal's own price list. Use when a homeowner gives a size and a DFW city or ZIP. Not for other states, market-wide prices, or work PaisaLocal doesn't build. Unchosen options are priced with our pick and listed. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
+          "description": "Price a concrete patio, driveway, natural stone retaining wall or outdoor kitchen from PaisaLocal's price list. Use when a homeowner wants a price. Not for other states, market-wide prices, or work we don't build. Call it once you have a size and a DFW city or ZIP; don't ask for stone, layout, appliances, countertop or finish first: we price our pick. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
           "annotations": {
             "title": "Get a price",
             "readOnlyHint": false,
@@ -56,7 +56,7 @@
         {
           "name": "search_site",
           "title": "Search the site",
-          "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return ranked matches, each with title, url, description, city, project_type and dateModified. Use when someone needs a PaisaLocal page or guide on a topic. Not for prices or other sites. q is the search words; project_type and city narrow the results. Send q, a filter, or both. Paginated with limit and offset. Read only.",
+          "description": "Search paisalocal.com's public pages (Dallas-Fort Worth city cost pages, stone pages, guides, blog posts, developer docs) and return ranked matches, each with title, url, description, city, project_type and dateModified. Use when someone needs a PaisaLocal page or guide on a topic. Not for prices or other sites. q is the homeowner's own words; project_type and city narrow the results. With neither, the main pages are listed. Paginated with limit and offset. Read only.",
           "annotations": {
             "title": "Search the site",
             "readOnlyHint": true,

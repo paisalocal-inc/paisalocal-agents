@@ -1,11 +1,11 @@
 ---
 name: paisalocal-find-contractor
-description: "Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdoor kitchen, concrete patio or driveway, stone edging) at a ZIP code in Dallas-Fort Worth. Use it before pricing when the location or the project type is in doubt. Returns who builds it there and a link to start an estimate."
+description: "Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdoor kitchen, concrete patio or driveway, curb stone edging, french drains) at a ZIP code in Dallas-Fort Worth. Use it before pricing when the location or the project type is in doubt. Returns who builds it there and a link to start an estimate. find_contractor answers for curb stone edging and french drains; get_estimate prices concrete, retaining walls and outdoor kitchens only."
 ---
 
 # Find a contractor (PaisaLocal)
 
-Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdoor kitchen, concrete patio or driveway, stone edging) at a ZIP code in Dallas-Fort Worth. Use it before pricing when the location or the project type is in doubt. Returns who builds it there and a link to start an estimate.
+Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdoor kitchen, concrete patio or driveway, curb stone edging, french drains) at a ZIP code in Dallas-Fort Worth. Use it before pricing when the location or the project type is in doubt. Returns who builds it there and a link to start an estimate. find_contractor answers for curb stone edging and french drains; get_estimate prices concrete, retaining walls and outdoor kitchens only.
 
 ## What the tool does
 

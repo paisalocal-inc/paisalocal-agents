@@ -1,11 +1,11 @@
 ---
 name: paisalocal-request-site-visit
-description: "Book the PaisaLocal site visit that confirms a price from paisalocal-get-estimate. Use it when the homeowner wants to go ahead. Call once with the estimate id to get the open times, then again with one time and the homeowner's name and contact. Returns the times to choose from, or the booking."
+description: "Book the PaisaLocal site visit that confirms a price from paisalocal-get-estimate. Use it when the homeowner wants to go ahead. get_estimate returns the first three open times as siteVisitSlots; offer one and book it with estimate_id, slot_date, name and email. Only if siteVisitSlots is absent, call request_site_visit with the estimate_id alone to list times. Returns the times to choose from, or the booking."
 ---
 
 # Book a site visit (PaisaLocal)
 
-Book the PaisaLocal site visit that confirms a price from paisalocal-get-estimate. Use it when the homeowner wants to go ahead. Call once with the estimate id to get the open times, then again with one time and the homeowner's name and contact. Returns the times to choose from, or the booking.
+Book the PaisaLocal site visit that confirms a price from paisalocal-get-estimate. Use it when the homeowner wants to go ahead. get_estimate returns the first three open times as siteVisitSlots; offer one and book it with estimate_id, slot_date, name and email. Only if siteVisitSlots is absent, call request_site_visit with the estimate_id alone to list times. Returns the times to choose from, or the booking.
 
 ## What the tool does
 
