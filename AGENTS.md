@@ -16,7 +16,7 @@ Instructions for an AI coding agent working with this repository or the PaisaLoc
 
 ### Sandbox first
 
-Send `X-Sandbox: true` on any of the three endpoints while you build and test. The call runs and answers as usual, but nothing is saved, booked or sent: the estimateId starts with `pv_probe_`, and a site visit answers reason `probe_ok` with `booked: false`. The reply carries the header `X-Sandbox: true` and a top-level `sandbox: true`. Sandbox calls still count against the rate limit. Drop the header only when a real homeowner wants a real estimate or booking.
+Send `X-Sandbox: true` on any of the four endpoints while you build and test. The call runs and answers as usual, but nothing is saved, booked or sent: the estimateId starts with `pv_probe_`, and a site visit answers reason `probe_ok` with `booked: false`. The reply carries the header `X-Sandbox: true` and a top-level `sandbox: true`. Sandbox calls still count against the rate limit. Drop the header only when a real homeowner wants a real estimate or booking.
 
 ### Site visits: always send an Idempotency-Key
 
@@ -26,7 +26,7 @@ Send an `Idempotency-Key` header (any unique string, up to 255 characters, e.g. 
 
 ### Rate limits
 
-20 requests per 5 minutes per caller, across the three endpoints. Every reply carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (seconds until the window resets). Past the limit the answer is a 429 with code `rate_limited` and a `Retry-After` header in seconds: wait that long before retrying. Booking attempts are also limited per estimate.
+20 requests per 5 minutes per caller, across the four endpoints. Every reply carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (seconds until the window resets). Past the limit the answer is a 429 with code `rate_limited` and a `Retry-After` header in seconds: wait that long before retrying. Booking attempts are also limited per estimate.
 
 ### Versioning and deprecation
 
