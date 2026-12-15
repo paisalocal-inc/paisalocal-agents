@@ -19,6 +19,14 @@ PaisaLocal builds concrete patios and driveways, natural stone retaining walls a
 - Paver patios, decks, pergolas and fire pits are not sold on their own.
 - `find_contractor` also answers for curb stone edging and french drains; `get_estimate` prices only the three above.
 
+## What an agent can do with PaisaLocal
+
+- **Price it.** The installed price for a concrete patio or driveway, a natural stone retaining wall or an outdoor kitchen at a Dallas-Fort Worth ZIP or city, line by line from PaisaLocal's own price list.
+- **Show it.** A link where the homeowner sees a rendering of the job on a photo of their own yard, with the installed price.
+- **Book it.** The open site visit times, then the booking. The visit confirms the price. No deposit is taken to book it.
+- **Test it.** Send the header `X-Sandbox: true` to a REST endpoint; the call answers as usual but nothing is saved, booked or sent, and the reply carries `sandbox: true`. Page: https://www.paisalocal.com/sandbox?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-skill
+- **No sign-in** on the MCP server, the REST API or the CLI.
+
 ## Three doors in
 
 | Door | Where | Use it when |
@@ -31,8 +39,8 @@ The MCP tools and their REST twins:
 
 | MCP tool | REST | What it does |
 |---|---|---|
-| `find_contractor` | `GET /api/v1/contractors` | Whether PaisaLocal builds this type of project at this ZIP or city |
-| `get_estimate` | `POST /api/v1/estimate` | The installed price, line by line, plus an `estimate_id` and a link where the homeowner sees the job drawn on a photo of their own yard |
+| `find_contractor` | `GET /api/v1/contractors` | The crew that builds this project at this ZIP or city: years in DFW, price band, next visit time and a booking link |
+| `get_estimate` | `POST /api/v1/estimate` | The installed price, line by line, plus an `estimate_id` and a link where the homeowner sees a rendering of the job on a photo of their own yard |
 | `request_site_visit` | `POST /api/v1/site-visit` | The open times for the site visit, then the booking |
 | `search_site` | `GET /api/v1/search` | paisalocal.com pages on a topic (city cost pages, stone pages, guides) |
 
@@ -51,6 +59,9 @@ No deposit is taken to book the site visit. A visit already booked cannot be mov
 
 - **REST:** send the header `X-Sandbox: true` on `/estimate`, `/contractors` or `/site-visit`. The call runs and answers as usual, but nothing is saved, booked or sent. The estimate id starts with `pv_probe_`, a site visit answers reason `probe_ok` with `booked: false`, and the reply carries the header `X-Sandbox: true` and `sandbox: true`. Sandbox calls still count against the rate limit.
 - **CLI:** `--sandbox` sends `X-Sandbox: true`.
+- **Page:** https://www.paisalocal.com/sandbox?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-skill
+- Sandbox base URL: https://api.paisalocal.com/sandbox/api/v1 (no header needed; nothing is saved, booked or sent).
+- Sandbox test call: GET https://api.paisalocal.com/sandbox/api/v1/search?q=retaining+wall+keller (no header, no key, no body; answers with the header X-Sandbox: true and sandbox: true in the body; nothing is saved).
 - **MCP:** there is no sandbox header. Calling `request_site_visit` with the `estimate_id` alone, the fallback when `siteVisitSlots` is absent, lists the open times and books nothing; only the call with a time, a name and an email books a real visit.
 
 ## Rules for the agent
