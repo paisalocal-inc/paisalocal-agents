@@ -721,6 +721,15 @@
               }
             },
             "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
               "Deprecation": {
                 "$ref": "#/components/headers/Deprecation"
               },
@@ -735,6 +744,9 @@
           "400": {
             "$ref": "#/components/responses/RestError"
           },
+          "405": {
+            "$ref": "#/components/responses/RestError"
+          },
           "413": {
             "$ref": "#/components/responses/RestError"
           },
@@ -742,6 +754,9 @@
             "$ref": "#/components/responses/RestError"
           },
           "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
             "$ref": "#/components/responses/RestError"
           },
           "503": {
@@ -909,6 +924,15 @@
               }
             },
             "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
               "Deprecation": {
                 "$ref": "#/components/headers/Deprecation"
               },
@@ -938,6 +962,15 @@
                   "example": 2
                 }
               },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
               "X-Sandbox": {
                 "$ref": "#/components/headers/X-Sandbox"
               }
@@ -953,6 +986,9 @@
           "400": {
             "$ref": "#/components/responses/RestError"
           },
+          "405": {
+            "$ref": "#/components/responses/RestError"
+          },
           "413": {
             "$ref": "#/components/responses/RestError"
           },
@@ -960,6 +996,9 @@
             "$ref": "#/components/responses/RestError"
           },
           "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
             "$ref": "#/components/responses/RestError"
           },
           "503": {
@@ -1009,6 +1048,15 @@
                   "example": 2
                 }
               },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
               "Deprecation": {
                 "$ref": "#/components/headers/Deprecation"
               },
@@ -1030,7 +1078,13 @@
           "404": {
             "$ref": "#/components/responses/RestError"
           },
+          "405": {
+            "$ref": "#/components/responses/RestError"
+          },
           "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
             "$ref": "#/components/responses/RestError"
           }
         },
@@ -1145,6 +1199,15 @@
               }
             },
             "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
               "Deprecation": {
                 "$ref": "#/components/headers/Deprecation"
               },
@@ -1159,10 +1222,16 @@
           "400": {
             "$ref": "#/components/responses/RestError"
           },
+          "405": {
+            "$ref": "#/components/responses/RestError"
+          },
           "422": {
             "$ref": "#/components/responses/RestError"
           },
           "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
             "$ref": "#/components/responses/RestError"
           }
         },
@@ -1289,6 +1358,15 @@
                   ]
                 }
               },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
               "Deprecation": {
                 "$ref": "#/components/headers/Deprecation"
               },
@@ -1313,6 +1391,9 @@
           "404": {
             "$ref": "#/components/responses/RestError"
           },
+          "405": {
+            "$ref": "#/components/responses/RestError"
+          },
           "409": {
             "$ref": "#/components/responses/RestError"
           },
@@ -1323,6 +1404,9 @@
             "$ref": "#/components/responses/RestError"
           },
           "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
             "$ref": "#/components/responses/RestError"
           },
           "503": {
@@ -1439,6 +1523,15 @@
               }
             },
             "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
               "Deprecation": {
                 "$ref": "#/components/headers/Deprecation"
               },
@@ -1453,7 +1546,13 @@
           "400": {
             "$ref": "#/components/responses/RestError"
           },
+          "405": {
+            "$ref": "#/components/responses/RestError"
+          },
           "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "500": {
             "$ref": "#/components/responses/RestError"
           },
           "503": {
@@ -1492,6 +1591,34 @@
           "enum": [
             "true"
           ]
+        }
+      },
+      "X-RateLimit-Limit": {
+        "description": "Requests this caller may make in the current window.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "X-RateLimit-Remaining": {
+        "description": "Requests left in the current window.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "X-RateLimit-Reset": {
+        "description": "Seconds until the window resets.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "Retry-After": {
+        "description": "Seconds to wait before calling again.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     },
@@ -1565,7 +1692,7 @@
           },
           "code": {
             "type": "string",
-            "description": "Machine-readable reason, e.g. out_of_area, not_offered, invalid_zip, needs_location, search_unavailable, rate_limited, not_found, estimate_not_found, job_not_found, idempotency_key_reused, idempotency_in_progress",
+            "description": "Machine-readable reason, e.g. out_of_area, not_offered, invalid_request, invalid_json, invalid_zip, needs_location, no_match, price_on_site, no_price, busy, search_unavailable, rate_limited, too_large, method_not_allowed, internal_error, not_found, estimate_not_found, job_not_found, idempotency_key_reused, idempotency_in_progress",
             "example": "out_of_area"
           },
           "message": {
@@ -2041,6 +2168,30 @@
     "responses": {
       "RestError": {
         "description": "A refused REST request: { error, code, message }, plus the choices to ask about when the code is a needs_* question.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RestError"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Too many requests (code rate_limited): wait Retry-After seconds before calling again.",
+        "headers": {
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "X-RateLimit-Reset": {
+            "$ref": "#/components/headers/X-RateLimit-Reset"
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
