@@ -1565,7 +1565,7 @@
           },
           "code": {
             "type": "string",
-            "description": "Machine-readable reason, e.g. out_of_area, not_offered, invalid_zip, needs_location, search_unavailable, rate_limited, not_found, idempotency_key_reused, idempotency_in_progress",
+            "description": "Machine-readable reason, e.g. out_of_area, not_offered, invalid_zip, needs_location, search_unavailable, rate_limited, not_found, estimate_not_found, job_not_found, idempotency_key_reused, idempotency_in_progress",
             "example": "out_of_area"
           },
           "message": {
