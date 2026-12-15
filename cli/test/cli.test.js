@@ -69,6 +69,14 @@ test('contractors builds the GET query', async () => {
   assert.deepStrictEqual(r.lines, ['PaisaLocal']);
 });
 
+test('contractors prints each crew from the reply: years, the price list band, next visit, booking link (HIRE-1)', async () => {
+  const crew = { slug: 'paisalocal', crewName: 'PaisaLocal', leadFirstName: null, yearsInDfw: 20, priceBand: { low: 1000, high: 2000, basis: 'price_list', label: "from PaisaLocal's price list" },
+    nextVisitSlot: { slot_date: '2026-12-14T16:00:00.000Z', label: 'Monday, December 14 at 10 AM' }, bookUrl: 'https://www.paisalocal.com/?projectType=concrete&crew=paisalocal' };
+  const r = await run(['contractors', '--zip', '75034', '--type', 'outdoor-kitchen'], { status: 200, body: { contractors: [crew] } });
+  assert.strictEqual(r.code, 0);
+  assert.deepStrictEqual(r.lines, ['PaisaLocal, 20 years in DFW', '  Installed price band, from PaisaLocal\'s price list: $1,000 to $2,000', '  Next site visit: Monday, December 14 at 10 AM', '  Book: https://www.paisalocal.com/?projectType=concrete&crew=paisalocal']);
+});
+
 test('parseArgs: boolean flags take no value', () => {
   assert.deepStrictEqual(parseArgs(['estimate', '--sandbox', '--city', 'Keller']), { command: 'estimate', opts: { sandbox: true, city: 'Keller' } });
 });

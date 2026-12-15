@@ -3,7 +3,7 @@
   "info": {
     "title": "PaisaLocal",
     "version": "3.1.0",
-    "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits. PaisaLocal's MCP tools are reached through one operation: a JSON-RPC 2.0 tools/call POST to https://api.paisalocal.com/api/mcp (MCP Streamable HTTP, stateless, JSON responses, no sign-in). x-mcp-tools lists the tools and params.name picks one. One tool call per request. The same actions are also a REST API under https://api.paisalocal.com/api/v1 (JSON in and out, no sign-in, Dallas-Fort Worth only): errors are { error, code, message }, every reply carries the API-Version header. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After. Sandbox: send X-Sandbox: true to test; nothing is saved, booked or sent. The API is versioned under /api/v1. Breaking changes ship under a new version. The previous version keeps working for at least 90 days after the new one is announced, and during that window replies carry Deprecation and Sunset headers and /developers lists the date. Versioning and deprecation: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json#versioning-and-deprecation",
+    "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits. PaisaLocal's MCP tools are reached through one operation: a JSON-RPC 2.0 tools/call POST to https://api.paisalocal.com/api/mcp (MCP Streamable HTTP, stateless, JSON responses, no sign-in). x-mcp-tools lists the tools and params.name picks one. One tool call per request. The same actions are also a REST API under https://api.paisalocal.com/api/v1 (JSON in and out, no sign-in, Dallas-Fort Worth only): errors are { error, code, message }, every reply carries the API-Version header. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After. Sandbox: send X-Sandbox: true on /api/v1/* to test, or call the sandbox base https://api.paisalocal.com/sandbox/api/v1 with no header; both reply with the X-Sandbox: true header and sandbox: true, and nothing is saved, booked or sent. The API is versioned under /api/v1. Breaking changes ship under a new version. The previous version keeps working for at least 90 days after the new one is announced, and during that window replies carry Deprecation and Sunset headers and /developers lists the date. Versioning and deprecation: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json#versioning-and-deprecation",
     "contact": {
       "name": "PaisaLocal",
       "url": "https://www.paisalocal.com/?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json"
@@ -19,6 +19,10 @@
     },
     {
       "url": "https://www.paisalocal.com"
+    },
+    {
+      "url": "https://api.paisalocal.com/sandbox",
+      "description": "Sandbox: the same REST API with sandbox mode always on. No header needed; nothing is saved, booked or sent."
     }
   ],
   "tags": [
@@ -45,7 +49,12 @@
         ],
         "responses": {
           "200": {
-            "description": "The API is up.",
+            "description": "The API is up. On the sandbox base (GET /sandbox/api/v1/health) the reply also carries X-Sandbox: true and sandbox: true.",
+            "headers": {
+              "X-Sandbox": {
+                "$ref": "#/components/headers/X-Sandbox"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -62,6 +71,11 @@
                     "status": {
                       "type": "string",
                       "example": "healthy"
+                    },
+                    "sandbox": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "Present only on a sandbox reply (X-Sandbox: true sent, or the sandbox base called): nothing was saved, booked or sent."
                     }
                   }
                 }
@@ -88,10 +102,10 @@
         "x-mcp-tools": [
           {
             "name": "find_contractor",
-            "title": "Find a contractor",
-            "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices (get_estimate gives those) or places outside Dallas-Fort Worth. project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain. Read only.",
+            "title": "Find a crew",
+            "description": "Find a Dallas-Fort Worth crew for a concrete patio or driveway, natural stone retaining wall or outdoor kitchen at a ZIP or city. Returns each crew's name, years in DFW, installed price band from PaisaLocal's price list, next open site-visit slot and a booking link. One crew per booking, no shared lead. Use when the homeowner asks who should build it. Read only. Not for places outside Dallas-Fort Worth.",
             "annotations": {
-              "title": "Find a contractor",
+              "title": "Find a crew",
               "readOnlyHint": true,
               "destructiveHint": false,
               "idempotentHint": true,
@@ -445,7 +459,7 @@
               },
               "examples": {
                 "find_contractor": {
-                  "summary": "Find a contractor",
+                  "summary": "Find a crew",
                   "value": {
                     "jsonrpc": "2.0",
                     "id": 1,
@@ -705,6 +719,17 @@
                   "$ref": "#/components/schemas/Estimate"
                 }
               }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              },
+              "X-Sandbox": {
+                "$ref": "#/components/headers/X-Sandbox"
+              }
             }
           },
           "400": {
@@ -733,11 +758,297 @@
         ]
       }
     },
+    "/api/v1/estimate/jobs": {
+      "post": {
+        "operationId": "createEstimateJob",
+        "summary": "Get a price as a job (poll for it)",
+        "description": "The price from POST /api/v1/estimate, as a job: answers 202 Accepted right away, with a Location header and statusUrl that point at GET /api/v1/jobs/{jobId} and a Retry-After header with the seconds to wait before polling. The same body, validation and refusals as POST /api/v1/estimate: a bad request or a location outside Dallas-Fort Worth is answered right away (400 or 422), never as a job. When a job cannot be queued, the full price comes back right away instead (200, the POST /api/v1/estimate body). Counts against the same rate limit as POST /api/v1/estimate. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
+        "tags": [
+          "REST API"
+        ],
+        "parameters": [
+          {
+            "name": "X-Sandbox",
+            "in": "header",
+            "required": false,
+            "description": "Send true to test: the call runs and answers as usual, but nothing is saved, booked or sent. The reply carries X-Sandbox: true and sandbox: true; a site visit answers probe_ok with booked false. Sandbox calls still count against the rate limit.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true"
+              ]
+            },
+            "example": "true"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "description": "Dallas-Fort Worth city of the job, e.g. Grapevine (send zip or city)",
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "length_ft": {
+                    "type": "number",
+                    "description": "Length in feet (outdoor kitchen: total counter run in linear feet)"
+                  },
+                  "width_ft": {
+                    "description": "Concrete only: width in feet",
+                    "type": "number"
+                  },
+                  "height_ft": {
+                    "description": "Retaining wall only: height in feet",
+                    "type": "number"
+                  },
+                  "finish": {
+                    "description": "Concrete only, optional: broom, salt, exposed or stamped (left out: broom, our pick)",
+                    "type": "string",
+                    "enum": [
+                      "broom",
+                      "salt",
+                      "exposed",
+                      "stamped"
+                    ]
+                  },
+                  "use": {
+                    "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), trailer (RV/boat) or heavy (equipment)",
+                    "type": "string",
+                    "enum": [
+                      "patio",
+                      "driveway",
+                      "sidewalk",
+                      "walkway",
+                      "slab",
+                      "hot_tub",
+                      "trailer",
+                      "heavy"
+                    ]
+                  },
+                  "stone": {
+                    "description": "Retaining wall or outdoor kitchen, optional: natural stone name (left out: our pick)",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "layout": {
+                    "description": "Outdoor kitchen only, optional: straight, L or U (left out: straight, our pick)",
+                    "type": "string",
+                    "enum": [
+                      "straight",
+                      "L",
+                      "U"
+                    ]
+                  },
+                  "appliances": {
+                    "description": "Outdoor kitchen only, optional: compact_chef, entertainer, pitmaster or structure_only (no appliances); must fit the run; left out: our pick",
+                    "type": "string",
+                    "enum": [
+                      "compact_chef",
+                      "entertainer",
+                      "pitmaster",
+                      "structure_only"
+                    ]
+                  },
+                  "countertop": {
+                    "description": "Outdoor kitchen only, optional: countertop slab name (left out: our pick)",
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "mortar_color": {
+                    "description": "Retaining wall or outdoor kitchen, optional: mortar color, Light Buff, Dark Buff, Dark Red, Gray, White, Charcoal (left out: Gray, our pick)",
+                    "type": "string",
+                    "enum": [
+                      "Light Buff",
+                      "Dark Buff",
+                      "Dark Red",
+                      "Gray",
+                      "White",
+                      "Charcoal"
+                    ]
+                  },
+                  "zip": {
+                    "description": "5-digit US ZIP code of the job (send zip or city; the ZIP wins if both)",
+                    "type": "string",
+                    "maxLength": 10
+                  },
+                  "project_type": {
+                    "type": "string",
+                    "enum": [
+                      "concrete",
+                      "retaining-wall",
+                      "outdoor-kitchen"
+                    ],
+                    "description": "concrete (patio, driveway, sidewalk, slab: set use), retaining-wall or outdoor-kitchen"
+                  }
+                },
+                "required": [
+                  "length_ft",
+                  "project_type"
+                ]
+              },
+              "example": {
+                "city": "Grapevine",
+                "project_type": "outdoor-kitchen",
+                "length_ft": 12
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "No job could be queued, so the price came back right away: the POST /api/v1/estimate body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estimate"
+                }
+              }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              },
+              "X-Sandbox": {
+                "$ref": "#/components/headers/X-Sandbox"
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted: the job is running. Poll statusUrl (the Location header) after Retry-After seconds.",
+            "headers": {
+              "Location": {
+                "description": "Where to poll: /api/v1/jobs/{jobId} (under /sandbox/api/v1 when the sandbox base was called).",
+                "schema": {
+                  "type": "string",
+                  "example": "/api/v1/jobs/5f0c6c1e-8a4b-4c55-9d1a-2b7e0f3a9c41"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds to wait before the next GET /api/v1/jobs/{jobId}.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "example": 2
+                }
+              },
+              "X-Sandbox": {
+                "$ref": "#/components/headers/X-Sandbox"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RestError"
+          },
+          "413": {
+            "$ref": "#/components/responses/RestError"
+          },
+          "422": {
+            "$ref": "#/components/responses/RestError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RestError"
+          },
+          "503": {
+            "$ref": "#/components/responses/RestError"
+          }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "estimate:read"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs/{jobId}": {
+      "get": {
+        "operationId": "getEstimateJob",
+        "summary": "Check a price job",
+        "description": "The state of a job from POST /api/v1/estimate/jobs: pending or running (poll again after Retry-After seconds), succeeded (result is the POST /api/v1/estimate body) or failed (error is the { error, code, message } reply POST /api/v1/estimate would have sent). A job is kept for 15 minutes after it finishes; an unknown or expired jobId is a 404. The API needs no sign-in, so the jobId is the only key to a job: share it only with whoever should see the price. Status checks have their own limit, 60 per minute per caller, and do not count against the estimate limit.",
+        "tags": [
+          "REST API"
+        ],
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "description": "The jobId from POST /api/v1/estimate/jobs",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "5f0c6c1e-8a4b-4c55-9d1a-2b7e0f3a9c41"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The job: pending, running, succeeded (with result) or failed (with error).",
+            "headers": {
+              "Retry-After": {
+                "description": "Sent while the job is pending or running: seconds to wait before polling again.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "example": 2
+                }
+              },
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              },
+              "X-Sandbox": {
+                "$ref": "#/components/headers/X-Sandbox"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatus"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/RestError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RestError"
+          }
+        },
+        "security": [
+          {},
+          {
+            "oauth2": [
+              "estimate:read"
+            ]
+          }
+        ]
+      }
+    },
     "/api/v1/contractors": {
       "get": {
         "operationId": "findContractors",
-        "summary": "Find a contractor",
-        "description": "Whether PaisaLocal builds this type of project at this location (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices or places outside Dallas-Fort Worth. Read only. Paginated with limit and offset: the reply carries limit, offset, hasMore and nextOffset (null on the last page). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
+        "summary": "Find a crew",
+        "description": "The crews in the PaisaLocal network that build this project at this Dallas-Fort Worth location, each with its crewName, leadFirstName, trades, cities, yearsInDfw, installed priceBand (low, high, basis \"price_list\", label \"from PaisaLocal's price list\": the band paisalocal.com publishes, Dallas-Fort Worth wide at today's season; the estimate is the number), nextVisitSlot (the first open site visit time), bookUrl and pageUrl. One crew per booking, no shared lead. Use when the homeowner asks who should build it. Not for prices of the homeowner's own job (POST /api/v1/estimate) or places outside Dallas-Fort Worth. Read only. A DFW location with no crew for the project is the 422 no_match. A visit time that did not come back is left out and note says so. Paginated with limit and offset: the reply carries limit, offset, hasMore and nextOffset (null on the last page). Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
         "tags": [
           "REST API"
         ],
@@ -825,12 +1136,23 @@
         ],
         "responses": {
           "200": {
-            "description": "Who builds this project at this location. PaisaLocal is listed first.",
+            "description": "The crews that build this project at this location, each with its crew name, trades, cities, years in DFW, engine price band, next visit time and booking link.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Contractors"
                 }
+              }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              },
+              "X-Sandbox": {
+                "$ref": "#/components/headers/X-Sandbox"
               }
             }
           },
@@ -966,6 +1288,15 @@
                     "true"
                   ]
                 }
+              },
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              },
+              "X-Sandbox": {
+                "$ref": "#/components/headers/X-Sandbox"
               }
             },
             "content": {
@@ -1106,6 +1437,17 @@
                   "$ref": "#/components/schemas/Search"
                 }
               }
+            },
+            "headers": {
+              "Deprecation": {
+                "$ref": "#/components/headers/Deprecation"
+              },
+              "Sunset": {
+                "$ref": "#/components/headers/Sunset"
+              },
+              "X-Sandbox": {
+                "$ref": "#/components/headers/X-Sandbox"
+              }
             }
           },
           "400": {
@@ -1130,6 +1472,29 @@
     }
   },
   "components": {
+    "headers": {
+      "Deprecation": {
+        "description": "Sent only while this API version is deprecated (RFC 9745), per the versioning and deprecation policy. v1 is not deprecated, so no reply carries it today.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Sunset": {
+        "description": "Sent only during a deprecation window: the date after which the old version stops answering (RFC 8594). No reply carries it today.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "X-Sandbox": {
+        "description": "true on a sandbox reply (the request sent X-Sandbox: true, or called the sandbox base https://api.paisalocal.com/sandbox/api/v1): nothing was saved, booked or sent. Absent on a live reply.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "true"
+          ]
+        }
+      }
+    },
     "schemas": {
       "JsonRpcResponse": {
         "type": "object",
@@ -1309,6 +1674,88 @@
           },
           "note": {
             "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present only on a sandbox reply (X-Sandbox: true sent, or the sandbox base called): nothing was saved, booked or sent."
+          }
+        }
+      },
+      "JobAccepted": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "status",
+          "statusUrl",
+          "pollAfterSeconds"
+        ],
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The job's id, the only key to it"
+          },
+          "status": {
+            "const": "pending"
+          },
+          "statusUrl": {
+            "type": "string",
+            "description": "Where to poll (the same as the Location header)",
+            "example": "/api/v1/jobs/5f0c6c1e-8a4b-4c55-9d1a-2b7e0f3a9c41"
+          },
+          "pollAfterSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Seconds to wait before the first poll (the same as Retry-After)",
+            "example": 2
+          },
+          "sandbox": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present only on a sandbox reply (X-Sandbox: true sent, or the sandbox base called): nothing was saved, booked or sent."
+          }
+        }
+      },
+      "JobStatus": {
+        "type": "object",
+        "required": [
+          "jobId",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "running",
+              "succeeded",
+              "failed"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Sent once the job has succeeded or failed"
+          },
+          "result": {
+            "$ref": "#/components/schemas/Estimate"
+          },
+          "error": {
+            "$ref": "#/components/schemas/RestError"
+          },
+          "sandbox": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present only on a sandbox reply (X-Sandbox: true sent, or the sandbox base called): nothing was saved, booked or sent."
           }
         }
       },
@@ -1325,27 +1772,110 @@
         "properties": {
           "contractors": {
             "type": "array",
-            "description": "This page of contractors (limit at most, from offset)",
+            "description": "This page of crews (limit at most, from offset)",
             "items": {
               "type": "object",
+              "required": [
+                "slug",
+                "crewName",
+                "bookUrl",
+                "pageUrl"
+              ],
               "properties": {
                 "slug": {
-                  "type": "string"
+                  "type": "string",
+                  "example": "paisalocal"
                 },
-                "name": {
-                  "type": "string"
+                "crewName": {
+                  "type": "string",
+                  "description": "The crew's name, as the crew calls itself"
                 },
-                "serviceArea": {
-                  "type": "string"
+                "leadFirstName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The crew lead's first name, null when not on file"
                 },
-                "projectType": {
-                  "type": "string"
+                "trades": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Project types this crew builds"
                 },
-                "estimateUrl": {
-                  "type": "string"
+                "cities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Cities this crew serves (a crew serving all of Dallas-Fort Worth lists the city asked about)"
+                },
+                "yearsInDfw": {
+                  "type": "number",
+                  "description": "Years building in Dallas-Fort Worth"
+                },
+                "licensedSubs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Trade subcontractors on file for this crew (licensed_subs); left out while none are on file"
+                },
+                "priceBand": {
+                  "type": "object",
+                  "required": [
+                    "low",
+                    "high",
+                    "basis"
+                  ],
+                  "description": "Installed price band in USD for this project type from PaisaLocal's price list (basis \"price_list\"), the band paisalocal.com publishes, Dallas-Fort Worth wide at today's season. Show it with its label. get_estimate prices the homeowner's own job: the estimate is the number. Left out for project types with no band (note says so).",
+                  "properties": {
+                    "low": {
+                      "type": "number"
+                    },
+                    "high": {
+                      "type": "number"
+                    },
+                    "basis": {
+                      "const": "price_list"
+                    },
+                    "label": {
+                      "type": "string",
+                      "example": "from PaisaLocal's price list"
+                    }
+                  }
+                },
+                "nextVisitSlot": {
+                  "type": "object",
+                  "required": [
+                    "slot_date",
+                    "label"
+                  ],
+                  "description": "The first open site visit time. Left out when none came back (note says so).",
+                  "properties": {
+                    "slot_date": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "bookUrl": {
+                  "type": "string",
+                  "description": "paisalocal.com link that prices the job and books the site visit with this crew"
+                },
+                "pageUrl": {
+                  "type": "string",
+                  "description": "paisalocal.com page about this crew"
                 }
               }
             }
+          },
+          "note": {
+            "type": "string",
+            "description": "Says what was left out of this reply (a visit time that did not come back, or no price band for this project type), if anything"
           },
           "limit": {
             "type": "integer",
@@ -1374,6 +1904,11 @@
           },
           "location": {
             "type": "object"
+          },
+          "sandbox": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present only on a sandbox reply (X-Sandbox: true sent, or the sandbox base called): nothing was saved, booked or sent."
           }
         }
       },
@@ -1466,6 +2001,11 @@
             ],
             "description": "The offset of the next page; null on the last page",
             "example": null
+          },
+          "sandbox": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present only on a sandbox reply (X-Sandbox: true sent, or the sandbox base called): nothing was saved, booked or sent."
           }
         }
       },
@@ -1489,6 +2029,11 @@
             "items": {
               "type": "object"
             }
+          },
+          "sandbox": {
+            "type": "boolean",
+            "const": true,
+            "description": "Present only on a sandbox reply (X-Sandbox: true sent, or the sandbox base called): nothing was saved, booked or sent."
           }
         }
       }

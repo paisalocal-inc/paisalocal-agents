@@ -24,6 +24,10 @@ Usage:
   paisalocal contractors --city <city> | --zip <zip> [--type <type>]
   paisalocal help | version
 
+contractors: the crew that builds the job there, with years in DFW, an installed price band
+from PaisaLocal's price list, the next open site visit time and a booking link.
+  --type <type>        concrete (default), retaining-wall, outdoor-kitchen, curb-stone or french-drain
+
 estimate options:
   --type <type>        concrete (default), retaining-wall or outdoor-kitchen
   --sqft <n>           concrete area in square feet, priced as a square slab (400 -> 20 x 20 ft)
@@ -108,8 +112,15 @@ function printEstimate(o, out) {
   if (o.continueUrl) out(`Continue: ${o.continueUrl}`);
 }
 
+// HIRE-1 (Dec 10 2026): one crew per block, every figure from the reply (the band is PaisaLocal's price list's, R18, never computed here).
 function printContractors(o, out) {
-  for (const c of o.contractors || []) out(`${c.name}${c.url ? `  ${c.url}` : ''}`);
+  for (const c of o.contractors || []) {
+    out(`${c.crewName || c.name || c.slug}${c.yearsInDfw ? `, ${c.yearsInDfw} years in DFW` : ''}`);
+    if (c.priceBand) out(`  Installed price band${c.priceBand.label ? `, ${c.priceBand.label}` : ''}: ${money(c.priceBand.low)} to ${money(c.priceBand.high)}`);
+    if (c.nextVisitSlot) out(`  Next site visit: ${c.nextVisitSlot.label}`);
+    if (c.bookUrl) out(`  Book: ${c.bookUrl}`);
+  }
+  if (o.note) out(o.note);
   if (o.sandbox) out('(sandbox)');
 }
 

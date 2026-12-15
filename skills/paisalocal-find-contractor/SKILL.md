@@ -1,15 +1,15 @@
 ---
 name: paisalocal-find-contractor
-description: "Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdoor kitchen, concrete patio or driveway, curb stone edging, french drains) at a ZIP code in Dallas-Fort Worth. Use it before pricing when the location or the project type is in doubt. Returns who builds it there and a link to start an estimate. find_contractor answers for curb stone edging and french drains; get_estimate prices concrete, retaining walls and outdoor kitchens only."
+description: "Find the Dallas-Fort Worth crew that builds an outdoor project (concrete patio or driveway, natural stone retaining wall, outdoor kitchen, curb stone edging, french drains) at a ZIP code or city. Use it when the homeowner asks who should build it. Returns each crew's name, trades, cities, years in DFW, an installed price band from PaisaLocal's price list, the next open site visit time and a booking link. One crew per booking, no shared lead. find_contractor answers for curb stone edging and french drains; get_estimate prices concrete, retaining walls and outdoor kitchens only."
 ---
 
-# Find a contractor (PaisaLocal)
+# Find a crew (PaisaLocal)
 
-Check whether PaisaLocal builds a type of outdoor project (retaining wall, outdoor kitchen, concrete patio or driveway, curb stone edging, french drains) at a ZIP code in Dallas-Fort Worth. Use it before pricing when the location or the project type is in doubt. Returns who builds it there and a link to start an estimate. find_contractor answers for curb stone edging and french drains; get_estimate prices concrete, retaining walls and outdoor kitchens only.
+Find the Dallas-Fort Worth crew that builds an outdoor project (concrete patio or driveway, natural stone retaining wall, outdoor kitchen, curb stone edging, french drains) at a ZIP code or city. Use it when the homeowner asks who should build it. Returns each crew's name, trades, cities, years in DFW, an installed price band from PaisaLocal's price list, the next open site visit time and a booking link. One crew per booking, no shared lead. find_contractor answers for curb stone edging and french drains; get_estimate prices concrete, retaining walls and outdoor kitchens only.
 
 ## What the tool does
 
-Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices (get_estimate gives those) or places outside Dallas-Fort Worth. project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain. Read only.
+Find a Dallas-Fort Worth crew for a concrete patio or driveway, natural stone retaining wall or outdoor kitchen at a ZIP or city. Returns each crew's name, years in DFW, installed price band from PaisaLocal's price list, next open site-visit slot and a booking link. One crew per booking, no shared lead. Use when the homeowner asks who should build it. Read only. Not for places outside Dallas-Fort Worth.
 
 ## How to call it
 

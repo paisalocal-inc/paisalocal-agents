@@ -23,6 +23,10 @@ paisalocal contractors --city <city> | --zip <zip> [--type <type>]
 paisalocal help | version
 ```
 
+`contractors` lists the crew that builds the job there: years in DFW, an installed price band from PaisaLocal's price
+list, the next open site visit time and a booking link. `--type` is concrete (default), retaining-wall, outdoor-kitchen,
+curb-stone or french-drain.
+
 estimate options:
 
 - `--type` concrete (default), retaining-wall or outdoor-kitchen

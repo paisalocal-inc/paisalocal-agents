@@ -1,11 +1,11 @@
 ---
 name: paisalocal-get-estimate
-description: "Price an outdoor project in Dallas-Fort Worth from PaisaLocal's own price list: a concrete patio or driveway, a natural stone retaining wall, or an outdoor kitchen. Use it when a homeowner asks what a job costs at their ZIP code. Returns the installed price line by line with a total in USD, an estimate id for booking the site visit, and a link to see the job drawn on a photo of their own yard."
+description: "Price an outdoor project in Dallas-Fort Worth from PaisaLocal's own price list: a concrete patio or driveway, a natural stone retaining wall, or an outdoor kitchen. Use it when a homeowner asks what a job costs at their ZIP code. Returns the installed price line by line with a total in USD, an estimate id for booking the site visit, and a link to see a rendering of the job on a photo of their own yard."
 ---
 
 # Get a price (PaisaLocal)
 
-Price an outdoor project in Dallas-Fort Worth from PaisaLocal's own price list: a concrete patio or driveway, a natural stone retaining wall, or an outdoor kitchen. Use it when a homeowner asks what a job costs at their ZIP code. Returns the installed price line by line with a total in USD, an estimate id for booking the site visit, and a link to see the job drawn on a photo of their own yard.
+Price an outdoor project in Dallas-Fort Worth from PaisaLocal's own price list: a concrete patio or driveway, a natural stone retaining wall, or an outdoor kitchen. Use it when a homeowner asks what a job costs at their ZIP code. Returns the installed price line by line with a total in USD, an estimate id for booking the site visit, and a link to see a rendering of the job on a photo of their own yard.
 
 ## What the tool does
 

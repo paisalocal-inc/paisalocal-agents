@@ -17,10 +17,10 @@
       "tools": [
         {
           "name": "find_contractor",
-          "title": "Find a contractor",
-          "description": "Check whether PaisaLocal builds this type of outdoor project at this ZIP code or city (Dallas-Fort Worth only). Use when a homeowner asks whether PaisaLocal works in their area or builds a given project. Not for prices (get_estimate gives those) or places outside Dallas-Fort Worth. project_type: retaining-wall, outdoor-kitchen, concrete (patio/driveway), curb-stone (edging) or french-drain. Read only.",
+          "title": "Find a crew",
+          "description": "Find a Dallas-Fort Worth crew for a concrete patio or driveway, natural stone retaining wall or outdoor kitchen at a ZIP or city. Returns each crew's name, years in DFW, installed price band from PaisaLocal's price list, next open site-visit slot and a booking link. One crew per booking, no shared lead. Use when the homeowner asks who should build it. Read only. Not for places outside Dallas-Fort Worth.",
           "annotations": {
-            "title": "Find a contractor",
+            "title": "Find a crew",
             "readOnlyHint": true,
             "destructiveHint": false,
             "idempotentHint": true,
