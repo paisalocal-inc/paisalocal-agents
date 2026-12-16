@@ -1802,6 +1802,39 @@
           "note": {
             "type": "string"
           },
+          "offer": {
+            "type": "object",
+            "description": "Sent only when an offer applies to this job on this date; url is the offer page",
+            "required": [
+              "code",
+              "terms",
+              "endsOn",
+              "url"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "example": "AI1000"
+              },
+              "terms": {
+                "type": "string"
+              },
+              "endsOn": {
+                "type": "string",
+                "format": "date",
+                "description": "Last day (America/Chicago) to book the site visit",
+                "example": "2027-01-01"
+              },
+              "minimumJob": {
+                "type": "integer",
+                "description": "Smallest job total the offer applies to, in USD; absent when there is none",
+                "example": 5000
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          },
           "sandbox": {
             "type": "boolean",
             "const": true,
