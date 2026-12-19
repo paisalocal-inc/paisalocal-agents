@@ -56,6 +56,7 @@ How an AI coding agent should use this repo and the API: [`AGENTS.md`](AGENTS.md
 - OpenAPI: https://www.paisalocal.com/openapi.json
 - llms.txt: https://www.paisalocal.com/llms.txt
 - PaisaLocal in Claude: https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=agents-repo-readme
+- Find PaisaLocal in ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_6af46afed6e081919df81246e868adf7
 
 ## License
 

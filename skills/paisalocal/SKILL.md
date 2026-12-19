@@ -76,6 +76,7 @@ No deposit is taken to book the site visit. A visit already booked cannot be mov
 
 - Developers: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-skill
 - PaisaLocal in Claude: https://www.paisalocal.com/connector?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-skill
+- Find PaisaLocal in ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_6af46afed6e081919df81246e868adf7
 - MCP manifest: https://www.paisalocal.com/.well-known/mcp.json
 - llms.txt: https://www.paisalocal.com/llms.txt
 - Source: https://github.com/paisalocal-inc/paisalocal-agents

@@ -270,7 +270,7 @@
                                 ]
                               },
                               "use": {
-                                "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), trailer (RV/boat) or heavy (equipment)",
+                                "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), structure (pergola, gazebo or shed pad), trailer (RV/boat) or heavy",
                                 "type": "string",
                                 "enum": [
                                   "patio",
@@ -279,6 +279,7 @@
                                   "walkway",
                                   "slab",
                                   "hot_tub",
+                                  "structure",
                                   "trailer",
                                   "heavy"
                                 ]
@@ -628,7 +629,7 @@
                     ]
                   },
                   "use": {
-                    "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), trailer (RV/boat) or heavy (equipment)",
+                    "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), structure (pergola, gazebo or shed pad), trailer (RV/boat) or heavy",
                     "type": "string",
                     "enum": [
                       "patio",
@@ -637,6 +638,7 @@
                       "walkway",
                       "slab",
                       "hot_tub",
+                      "structure",
                       "trailer",
                       "heavy"
                     ]
@@ -831,7 +833,7 @@
                     ]
                   },
                   "use": {
-                    "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), trailer (RV/boat) or heavy (equipment)",
+                    "description": "Concrete only: patio (default), driveway, sidewalk, walkway, slab, hot_tub (pad), structure (pergola, gazebo or shed pad), trailer (RV/boat) or heavy",
                     "type": "string",
                     "enum": [
                       "patio",
@@ -840,6 +842,7 @@
                       "walkway",
                       "slab",
                       "hot_tub",
+                      "structure",
                       "trailer",
                       "heavy"
                     ]
