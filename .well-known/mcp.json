@@ -48,7 +48,7 @@
             "readOnlyHint": false,
             "destructiveHint": true,
             "idempotentHint": false,
-            "openWorldHint": false
+            "openWorldHint": true
           },
           "consequential": true,
           "consequentialNote": "Books a real site visit: the PaisaLocal team gets a calendar invite and a lead notification. Confirm with the homeowner before booking."
