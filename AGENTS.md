@@ -18,6 +18,8 @@ Instructions for an AI coding agent working with this repository or the PaisaLoc
 
 Send `X-Sandbox: true` on any of the four endpoints while you build and test. The call runs and answers as usual, but nothing is saved, booked or sent: the estimateId starts with `pv_probe_`, and a site visit answers reason `probe_ok` with `booked: false`. The reply carries the header `X-Sandbox: true` and a top-level `sandbox: true`. Sandbox calls still count against the rate limit. Drop the header only when a real homeowner wants a real estimate or booking.
 
+Over MCP, add `sandbox: true` to the arguments of `get_estimate`, `find_contractor`, `request_site_visit` or `search_site`. The call runs and answers as usual, nothing is saved, booked or sent, and the reply carries `sandbox: true`. How to reach the sandbox both ways: https://www.paisalocal.com/sandbox?utm_source=agent&utm_medium=ai_assistant&utm_content=AGENTS.md
+
 ### Site visits: always send an Idempotency-Key
 
 `POST /api/v1/site-visit` books a real visit. Call it first with `estimate_id` alone to get the open times, then again with one `slot_date` from that list plus the homeowner's name and email. Confirm with the homeowner before booking.

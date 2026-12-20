@@ -24,7 +24,7 @@ PaisaLocal builds concrete patios and driveways, natural stone retaining walls a
 - **Price it.** The installed price for a concrete patio or driveway, a natural stone retaining wall or an outdoor kitchen at a Dallas-Fort Worth ZIP or city, line by line from PaisaLocal's own price list.
 - **Show it.** A link where the homeowner sees a rendering of the job on a photo of their own yard, with the installed price.
 - **Book it.** The open site visit times, then the booking. The visit confirms the price. No deposit is taken to book it.
-- **Test it.** Send the header `X-Sandbox: true` to a REST endpoint; the call answers as usual but nothing is saved, booked or sent, and the reply carries `sandbox: true`. Page: https://www.paisalocal.com/sandbox?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-skill
+- **Test it.** Send the header `X-Sandbox: true` to a REST endpoint, or add `sandbox: true` to the arguments of an MCP tool; the call answers as usual but nothing is saved, booked or sent, and the reply carries `sandbox: true`. Page: https://www.paisalocal.com/sandbox?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-skill
 - **No sign-in** on the MCP server, the REST API or the CLI.
 
 ## Three doors in
@@ -59,10 +59,10 @@ No deposit is taken to book the site visit. A visit already booked cannot be mov
 
 - **REST:** send the header `X-Sandbox: true` on `/estimate`, `/contractors` or `/site-visit`. The call runs and answers as usual, but nothing is saved, booked or sent. The estimate id starts with `pv_probe_`, a site visit answers reason `probe_ok` with `booked: false`, and the reply carries the header `X-Sandbox: true` and `sandbox: true`. Sandbox calls still count against the rate limit.
 - **CLI:** `--sandbox` sends `X-Sandbox: true`.
+- **MCP:** add `sandbox: true` to the arguments of `get_estimate`, `find_contractor`, `request_site_visit` or `search_site`. The call runs and answers as usual, but nothing is saved, booked or sent, and the reply carries `sandbox: true`. Without it, calling `request_site_visit` with the `estimate_id` alone, the fallback when `siteVisitSlots` is absent, still lists the open times and books nothing; only the call with a time, a name and an email books a real visit.
 - **Page:** https://www.paisalocal.com/sandbox?utm_source=agent&utm_medium=ai_assistant&utm_content=paisalocal-skill
 - Sandbox base URL: https://api.paisalocal.com/sandbox/api/v1 (no header needed; nothing is saved, booked or sent).
 - Sandbox test call: GET https://api.paisalocal.com/sandbox/api/v1/search?q=retaining+wall+keller (no header, no key, no body; answers with the header X-Sandbox: true and sandbox: true in the body; nothing is saved).
-- **MCP:** there is no sandbox header. Calling `request_site_visit` with the `estimate_id` alone, the fallback when `siteVisitSlots` is absent, lists the open times and books nothing; only the call with a time, a name and an email books a real visit.
 
 ## Rules for the agent
 

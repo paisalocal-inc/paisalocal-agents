@@ -3,7 +3,7 @@
   "info": {
     "title": "PaisaLocal",
     "version": "3.1.0",
-    "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits. PaisaLocal's MCP tools are reached through one operation: a JSON-RPC 2.0 tools/call POST to https://api.paisalocal.com/api/mcp (MCP Streamable HTTP, stateless, JSON responses, no sign-in). x-mcp-tools lists the tools and params.name picks one. One tool call per request. The same actions are also a REST API under https://api.paisalocal.com/api/v1 (JSON in and out, no sign-in, Dallas-Fort Worth only): errors are { error, code, message }, every reply carries the API-Version header. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After. Sandbox: send X-Sandbox: true on /api/v1/* to test, or call the sandbox base https://api.paisalocal.com/sandbox/api/v1 with no header; both reply with the X-Sandbox: true header and sandbox: true, and nothing is saved, booked or sent. The API is versioned under /api/v1. Breaking changes ship under a new version. The previous version keeps working for at least 90 days after the new one is announced, and during that window replies carry Deprecation and Sunset headers and /developers lists the date. Versioning and deprecation: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json#versioning-and-deprecation",
+    "description": "Prices outdoor kitchens, concrete and stone walls in Dallas-Fort Worth and books site visits. PaisaLocal's MCP tools are reached through one operation: a JSON-RPC 2.0 tools/call POST to https://api.paisalocal.com/api/mcp (MCP Streamable HTTP, stateless, JSON responses, no sign-in). x-mcp-tools lists the tools and params.name picks one. One tool call per request. The same actions are also a REST API under https://api.paisalocal.com/api/v1 (JSON in and out, no sign-in, Dallas-Fort Worth only): errors are { error, code, message }, every reply carries the API-Version header. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After. Sandbox: send X-Sandbox: true on /api/v1/* to test, or call the sandbox base https://api.paisalocal.com/sandbox/api/v1 with no header; both reply with the X-Sandbox: true header and sandbox: true, and nothing is saved, booked or sent. On the MCP tools, add sandbox: true to the arguments; the reply carries sandbox: true and nothing is saved, booked or sent. The API is versioned under /api/v1. Breaking changes ship under a new version. The previous version keeps working for at least 90 days after the new one is announced, and during that window replies carry Deprecation and Sunset headers and /developers lists the date. Versioning and deprecation: https://www.paisalocal.com/developers?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json#versioning-and-deprecation",
     "contact": {
       "name": "PaisaLocal",
       "url": "https://www.paisalocal.com/?utm_source=agent&utm_medium=ai_assistant&utm_content=openapi.json"
@@ -116,7 +116,7 @@
           {
             "name": "get_estimate",
             "title": "Get a price",
-            "description": "Price a concrete patio, driveway, natural stone retaining wall or outdoor kitchen from PaisaLocal's price list. Use when a homeowner wants a price. Not for other states, market-wide prices, or work we don't build. Call it once you have a size and a DFW city or ZIP; don't ask for stone, layout, appliances, countertop or finish first: we price our pick. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
+            "description": "Price an outdoor kitchen, concrete patio or driveway, or natural stone retaining wall from PaisaLocal's price list. Use when a homeowner asks what one costs in a DFW city. Not for other areas or work we don't build. Call it once you have a size and a DFW city or ZIP; don't ask for stone, layout, appliances, countertop or finish first: we price our pick. Saves the estimate. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price.",
             "annotations": {
               "title": "Get a price",
               "readOnlyHint": false,
@@ -210,6 +210,10 @@
                                 "type": "string",
                                 "maxLength": 40,
                                 "description": "retaining-wall | outdoor-kitchen | concrete | curb-stone | french-drain"
+                              },
+                              "sandbox": {
+                                "description": "Optional, for testing: true runs the call as usual but saves, books and sends nothing; ids start with pv_probe_. Leave it out for a real homeowner.",
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -324,6 +328,10 @@
                                   "White",
                                   "Charcoal"
                                 ]
+                              },
+                              "sandbox": {
+                                "description": "Optional, for testing: true runs the call as usual but saves, books and sends nothing; ids start with pv_probe_. Leave it out for a real homeowner.",
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -393,6 +401,10 @@
                                 "description": "Offer code, if the homeowner has one",
                                 "type": "string",
                                 "maxLength": 20
+                              },
+                              "sandbox": {
+                                "description": "Optional, for testing: true runs the call as usual but saves, books and sends nothing; ids start with pv_probe_. Leave it out for a real homeowner.",
+                                "type": "boolean"
                               }
                             },
                             "required": [
@@ -449,6 +461,10 @@
                                 "type": "integer",
                                 "minimum": 0,
                                 "maximum": 10000
+                              },
+                              "sandbox": {
+                                "description": "Optional, for testing: true runs the call as usual but saves, books and sends nothing; ids start with pv_probe_. Leave it out for a real homeowner.",
+                                "type": "boolean"
                               }
                             }
                           }
@@ -575,7 +591,7 @@
       "post": {
         "operationId": "createEstimate",
         "summary": "Get a price",
-        "description": "PaisaLocal's installed price for a job in Dallas-Fort Worth, line by line, from its own price list (the same quote paisalocal.com gives). Use when a homeowner wants a price. Not for other states, market-wide prices, or work we don't build. Call it once you have a size and a DFW city or ZIP; don't ask for stone, layout, appliances, countertop or finish first: we price our pick. Needs only the size and a zip or city (the ZIP wins if both): concrete length_ft and width_ft, a retaining wall length_ft and height_ft, an outdoor kitchen length_ft (counter run, 8 to 24). Stone, layout, appliances, countertop and finish are optional: what is left out is priced with our pick, listed in assumptions (basis \"our pick\"), with options (photo URLs for stones, slabs and finishes) to change it in one more call. Refused only for a missing size, a missing location or a location outside Dallas-Fort Worth. Saves the estimate; estimateId books the site visit. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
+        "description": "PaisaLocal's installed price for a job in Dallas-Fort Worth, line by line, from its own price list (the same quote paisalocal.com gives). Use when a homeowner asks what one costs in a DFW city. Not for other areas or work we don't build. Call it once you have a size and a DFW city or ZIP; don't ask for stone, layout, appliances, countertop or finish first: we price our pick. Needs only the size and a zip or city (the ZIP wins if both): concrete length_ft and width_ft, a retaining wall length_ft and height_ft, an outdoor kitchen length_ft (counter run, 8 to 24). Stone, layout, appliances, countertop and finish are optional: what is left out is priced with our pick, listed in assumptions (basis \"our pick\"), with options (photo URLs for stones, slabs and finishes) to change it in one more call. Refused only for a missing size, a missing location or a location outside Dallas-Fort Worth. Saves the estimate; estimateId books the site visit. Returns the installed price and an estimate_id. request_site_visit takes that id to book the visit that confirms the price. Rate limit: 20 requests per 5 minutes per caller across the estimate, contractors, site visit and search endpoints. Every reply carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); a 429 carries Retry-After.",
         "tags": [
           "REST API"
         ],
